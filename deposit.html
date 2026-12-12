@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deposit</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;background:#111}
+  body{font-family:Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;color:#f2f2f2}
+  button{font-family:inherit;cursor:pointer}
+  .app{position:relative;max-width:430px;height:100%;margin:0 auto;background:#2b2b2b;display:flex;flex-direction:column;overflow:hidden}
+
+  .header{flex:none;height:52px;background:#484848;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 8px;position:relative}
+  .header h1{position:absolute;left:0;right:0;margin:0;text-align:center;font-size:18px;font-weight:500;pointer-events:none}
+  .back{width:44px;height:44px;background:none;border:0;display:flex;align-items:center;padding-left:6px}
+  .hist{background:none;border:0;color:#f2f2f2;font-size:13px;min-height:44px;padding:0}
+
+  .scroll{flex:1;min-height:0;overflow-y:auto;padding:0 12px 16px}
+
+  .card{position:relative;height:140px;border-radius:12px;overflow:hidden;padding:14px;background:linear-gradient(120deg,#dcb560 0%,#ecd08a 38%,#f6e6b4 100%);color:#75480a}
+  .card::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 120% at 85% 0%,rgba(255,255,255,.35),rgba(255,255,255,0) 60%)}
+  .card>*{position:relative}
+  .bal-label{display:flex;align-items:center;gap:8px;font-size:14px}
+  .bal-row{display:flex;align-items:center;gap:10px;margin-top:8px}
+  .bal{font-size:28px;font-weight:700}
+  .refresh{background:none;border:0;padding:0;width:44px;height:36px;display:flex;align-items:center}
+  .chip{position:absolute;left:14px;bottom:16px}
+  .stars{position:absolute;right:14px;bottom:16px;display:flex;gap:14px;font-size:15px;letter-spacing:3px}
+
+  .methods{margin-top:16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .tile{position:relative;height:96px;border:0;border-radius:8px;padding:0 2px;background:#353535;color:#b8b8b8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:13px;line-height:16px}
+  .tile.on{background:linear-gradient(160deg,#f6e3a6 0%,#dcb468 55%,#c39640 100%);color:#6b430a}
+  .badge{position:absolute;top:0;right:5px;width:30px;height:35px;background:#d9363e;color:#fff;font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
+
+  .box{margin-top:10px;background:#353535;border-radius:12px;padding:13px 10px 18px}
+  .box+.box{margin-top:20px}
+  .box-title{display:flex;align-items:center;gap:10px;min-height:24px;margin-bottom:16px}
+  .box-title h2{margin:0;font-size:16px;font-weight:400}
+  .box-title.bold h2{font-size:17px;font-weight:700}
+  .channel{display:block;width:165px;height:60px;border:0;border-radius:9px;text-align:left;padding:0 13px;font-size:14px;line-height:20px;color:#6b430a;background:linear-gradient(160deg,#f3dd9e 0%,#d9b062 55%,#c2943f 100%)}
+  .channel-wrap{padding-bottom:10px}
+
+  .amounts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px}
+  .amt{position:relative;height:42px;border-radius:5px;background:none;border:1px solid #6a6a6a;color:#e3b24e;font-size:17px;display:flex;align-items:center;justify-content:center}
+  .amt i{position:absolute;left:8px;top:50%;transform:translateY(-50%);font-style:normal;font-size:12px;color:#a8a8a8}
+  .amt.on{background:linear-gradient(160deg,#f3dd9e,#d3a756);border-color:#e9c87a;color:#5c3706;font-weight:700}
+  .amt.on i{color:#6b430a}
+
+  .custom{display:flex;align-items:center;gap:8px;margin-top:16px;height:46px;border:1px solid #6a6a6a;border-radius:6px;padding:0 10px}
+  .custom span{font-size:14px;color:#a8a8a8}
+  .custom input{flex:1;min-width:0;background:none;border:0;outline:0;color:#e3b24e;font-size:15px;font-family:inherit}
+  .custom input::placeholder{color:#8f8f8f}
+
+  .bar{flex:none;height:70px;background:#303030;display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 12px}
+  .bar .l1{font-size:13px;line-height:18px;color:#e6e6e6}
+  .bar .l2{font-size:15px;line-height:20px;font-weight:700;color:#fff}
+  .dep{width:84px;height:46px;border:0;border-radius:5px;font-size:15px;background:#5c6178;color:#f0f1f7}
+  .dep.ready{background:linear-gradient(160deg,#f3dd9e,#c9993f);color:#5c3706;font-weight:700}
+
+  .toast{position:absolute;left:24px;right:24px;bottom:86px;background:rgba(0,0,0,.88);color:#f2f2f2;font-size:13px;line-height:18px;text-align:center;padding:10px 14px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s}
+  .toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="header">
+    <button class="back" aria-label="Back">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f2f2f2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <h1>Deposit</h1>
+    <button class="hist">Deposit history</button>
+  </div>
+
+  <div class="scroll">
+
+    <div class="card">
+      <div class="bal-label">
+        <svg width="18" height="16" viewBox="0 0 24 22" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3" fill="#e9a21e"/><rect x="2" y="2" width="14" height="5" rx="2" fill="#f4c04a"/><rect x="15" y="10" width="8" height="6" rx="2" fill="#b9741a"/></svg>
+        <span>Balance</span>
+      </div>
+      <div class="bal-row">
+        <span class="bal" id="balance">₹0.35</span>
+        <button class="refresh" aria-label="Refresh balance" id="refresh">
+          <svg width="24" height="22" viewBox="0 0 24 24" fill="none" stroke="#75480a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11V9a3 3 0 0 1 3-3h11"/><path d="M15 3l3 3-3 3"/><path d="M20 13v2a3 3 0 0 1-3 3H6"/><path d="M9 21l-3-3 3-3"/></svg>
+        </button>
+      </div>
+      <svg class="chip" width="36" height="27" viewBox="0 0 36 27" fill="none" aria-hidden="true"><rect x="1" y="1" width="34" height="25" rx="5" fill="#e9bf62" stroke="#b78627" stroke-width="1.5"/><path d="M1 9h34M1 18h34M13 1v25M23 1v25" stroke="#b78627" stroke-width="1.2"/><rect x="13" y="9" width="10" height="9" fill="#f3d58a" stroke="#b78627" stroke-width="1.2"/></svg>
+      <div class="stars"><span>****</span><span>****</span></div>
+    </div>
+
+    <div class="methods" id="methods"></div>
+
+    <section class="box channel-wrap">
+      <div class="box-title">
+        <svg width="22" height="20" viewBox="0 0 24 22" aria-hidden="true"><rect x="1" y="3" width="22" height="16" rx="3" fill="#c9a24b" transform="rotate(-12 12 11)"/><rect x="3" y="6" width="18" height="3" fill="#7a5a1c" transform="rotate(-12 12 11)"/><rect x="2" y="19" width="20" height="2" rx="1" fill="#e6c36c"/></svg>
+        <h2>Select channel</h2>
+      </div>
+      <button class="channel"><span id="chName">UPI-QR</span><br>Balance:100 - 50K</button>
+    </section>
+
+    <section class="box">
+      <div class="box-title bold">
+        <svg width="24" height="20" viewBox="0 0 26 22" fill="none" aria-hidden="true"><rect x="4" y="5" width="20" height="14" rx="3" fill="#c9a24b"/><rect x="4" y="9" width="20" height="2.5" fill="#7a5a1c"/><circle cx="8" cy="17" r="5" fill="#353535" stroke="#e6c36c" stroke-width="1.6"/><path d="M6.5 17h3M8.5 15.3l1.7 1.7-1.7 1.7" stroke="#e6c36c" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M8 5l3-3h8l2 3" stroke="#c9a24b" stroke-width="1.6" fill="none"/></svg>
+        <h2>Deposit amount</h2>
+      </div>
+      <div class="amounts" id="amounts"></div>
+      <label class="custom">
+        <span>₹</span>
+        <input id="custom" inputmode="numeric" placeholder="Enter amount (100 - 50K)" aria-label="Deposit amount">
+      </label>
+    </section>
+  </div>
+
+  <div class="bar">
+    <div>
+      <div class="l1">Recharge Method:</div>
+      <div class="l2" id="barMethod">UPI-QR</div>
+    </div>
+    <button class="dep" id="deposit">Deposit</button>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+</div>
+
+<script>
+(function () {
+  var ICONS = {
+    upiqr: '<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="1" width="40" height="11" rx="2" fill="#f2f2f2"/><text x="22" y="10" text-anchor="middle" font-size="9" font-weight="700" font-style="italic" fill="#2b6fb5" font-family="Arial,sans-serif">UPI</text><rect x="9" y="15" width="26" height="26" fill="#f2f2f2"/><rect x="11" y="17" width="9" height="9" fill="#222"/><rect x="24" y="17" width="9" height="9" fill="#222"/><rect x="11" y="30" width="9" height="9" fill="#222"/><rect x="13" y="19" width="5" height="5" fill="#f2f2f2"/><rect x="26" y="19" width="5" height="5" fill="#f2f2f2"/><rect x="13" y="32" width="5" height="5" fill="#f2f2f2"/><rect x="24" y="30" width="4" height="4" fill="#222"/><rect x="30" y="34" width="4" height="4" fill="#222"/><rect x="24" y="36" width="4" height="3" fill="#222"/></svg>',
+    upiqrpay: '<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><text x="22" y="13" text-anchor="middle" font-size="14" font-weight="800" font-style="italic" fill="#f08a24" font-family="Arial,sans-serif">UPI</text><rect x="8" y="17" width="28" height="3" fill="#d9363e"/><rect x="9" y="22" width="26" height="21" fill="#f2f2f2"/><rect x="11" y="24" width="8" height="8" fill="#222"/><rect x="25" y="24" width="8" height="8" fill="#222"/><rect x="11" y="34" width="8" height="7" fill="#222"/><rect x="13" y="26" width="4" height="4" fill="#f2f2f2"/><rect x="27" y="26" width="4" height="4" fill="#f2f2f2"/><rect x="24" y="35" width="4" height="4" fill="#222"/><rect x="30" y="37" width="3" height="3" fill="#222"/></svg>',
+    wake: '<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M17 12c0-3 2-6 5-6s5 3 5 6" fill="none" stroke="#7bbf3a" stroke-width="2.2"/><path d="M13 14h18l3 15c.5 4-3 7-12 7S9.5 33 10 29z" fill="#6aae2c"/><rect x="18" y="19" width="8" height="9" rx="2" fill="#e8f5d4"/><circle cx="12" cy="40" r="3" fill="#2b6fb5"/><circle cx="22" cy="40" r="3" fill="#f08a24"/><circle cx="32" cy="40" r="3" fill="#6b4fb8"/></svg>',
+    usdt: '<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="21" cy="21" r="19" fill="#26a17b"/><path d="M11 12h20v4.5h-7.5v3.2c4.5.3 7.5 1.3 7.5 2.5s-3 2.2-7.5 2.5V34h-5V24.7C14 24.4 11 23.4 11 22.2s3-2.2 7.5-2.5v-3.2H11z" fill="#fff"/><ellipse cx="21" cy="22.2" rx="6.5" ry="1.4" fill="#26a17b"/><circle cx="34" cy="33" r="8" fill="#e8384f"/><path d="M30 29.5l8 2-2.6 2.2L33 38z" fill="none" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>',
+    arpay: '<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 4L5 40h9l8-17 8 17h9z" fill="#f2b21c"/><path d="M17 31h10l-5-9z" fill="#2b2b2b"/></svg>'
+  };
+  var GIFT = '<svg width="12" height="11" viewBox="0 0 12 11" fill="#f4c04a" aria-hidden="true"><rect x="0.5" y="3" width="11" height="3" rx="0.6"/><rect x="1.5" y="6" width="9" height="4.5" rx="0.6"/><path d="M6 3C4 3 3 1 4.4 .6 5.4 .4 6 2 6 3 6 2 6.6 .4 7.6 .6 9 1 8 3 6 3z"/></svg>';
+
+  var METHODS = [
+    { id: 'upiqr', label: 'UPI-QR' },
+    { id: 'upiqrpay', label: 'UPI-QRpay' },
+    { id: 'wake', label: 'Wake UP-APP' },
+    { id: 'usdt', label: 'USDT' },
+    { id: 'arpay', label: 'ARPay', badge: true }
+  ];
+  var AMOUNTS = [[100,'100'],[200,'200'],[300,'300'],[400,'400'],[500,'500'],[1000,'1K'],[2000,'2K'],[3000,'3K'],[5000,'5K']];
+
+  var state = { method: 'upiqr', amount: null };
+
+  var methodsEl = document.getElementById('methods');
+  var amountsEl = document.getElementById('amounts');
+  var customEl = document.getElementById('custom');
+  var depositEl = document.getElementById('deposit');
+  var toastEl = document.getElementById('toast');
+  var toastTimer;
+
+  function label() {
+    return METHODS.filter(function (m) { return m.id === state.method; })[0].label;
+  }
+  function valid() {
+    return state.amount !== null && state.amount >= 100 && state.amount <= 50000;
+  }
+
+  function renderMethods() {
+    methodsEl.innerHTML = '';
+    METHODS.forEach(function (m) {
+      var b = document.createElement('button');
+      b.className = 'tile' + (m.id === state.method ? ' on' : '');
+      b.setAttribute('aria-pressed', m.id === state.method);
+      b.innerHTML = (m.badge ? '<span class="badge">' + GIFT + '<span>+1%</span></span>' : '') +
+        ICONS[m.id] + '<span>' + m.label + '</span>';
+      b.addEventListener('click', function () { state.method = m.id; update(); });
+      methodsEl.appendChild(b);
+    });
+  }
+
+  function renderAmounts() {
+    amountsEl.innerHTML = '';
+    AMOUNTS.forEach(function (a) {
+      var b = document.createElement('button');
+      b.className = 'amt' + (state.amount === a[0] ? ' on' : '');
+      b.setAttribute('aria-pressed', state.amount === a[0]);
+      b.innerHTML = '<i>₹</i><span>' + a[1] + '</span>';
+      b.addEventListener('click', function () { state.amount = a[0]; update(); });
+      amountsEl.appendChild(b);
+    });
+  }
+
+  function update() {
+    renderMethods();
+    renderAmounts();
+    document.getElementById('chName').textContent = label();
+    document.getElementById('barMethod').textContent = label();
+    if (document.activeElement !== customEl) {
+      customEl.value = state.amount === null ? '' : String(state.amount);
+    }
+    depositEl.className = 'dep' + (valid() ? ' ready' : '');
+  }
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2400);
+  }
+
+  customEl.addEventListener('input', function () {
+    var d = customEl.value.replace(/[^0-9]/g, '');
+    state.amount = d === '' ? null : parseInt(d, 10);
+    customEl.value = d;
+    renderAmounts();
+    depositEl.className = 'dep' + (valid() ? ' ready' : '');
+  });
+
+  depositEl.addEventListener('click', function () {
+    if (valid()) {
+      toast('Demo only: ₹' + state.amount + ' via ' + label() + '. No payment is made.');
+    } else {
+      toast('Select or enter an amount between 100 and 50K.');
+    }
+  });
+
+  document.getElementById('refresh').addEventListener('click', function () { toast('Balance refreshed (demo).'); });
+
+  update();
+})();
+</script>
+</body>
+</html>
