@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080706">
+<title>GameZone Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ background:#080706;
+ color:white;
+ font-family:Poppins,sans-serif;
+ overflow-x:hidden;
+}
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ background:radial-gradient(circle at 50% 35%,#8a5b182b,transparent 50%);
+ pointer-events:none;
+}
+header{
+ height:72px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 20px;
+ border-bottom:1px solid #b88b3040;
+ background:#0c0a08;
+}
+.logo{
+ font-family:Orbitron,sans-serif;
+ font-weight:900;
+ font-size:18px;
+ color:#ffd45b;
+}
+.logo span{color:white}
+.status{
+ font-size:9px;
+ color:#f8d67e;
+ border:1px solid #b88b30;
+ border-radius:20px;
+ padding:7px 10px;
+}
+.hero{
+ min-height:570px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ text-align:center;
+ padding:45px 20px;
+}
+.crown{
+ font-size:65px;
+ filter:drop-shadow(0 0 18px #ffc400);
+ animation:float 2.5s infinite ease-in-out;
+}
+@keyframes float{
+ 50%{transform:translateY(-12px)}
+}
+.tag{
+ color:#eac46b;
+ font-size:10px;
+ letter-spacing:4px;
+ margin:23px 0;
+}
+h1{
+ font-family:Orbitron,sans-serif;
+ font-size:clamp(30px,8vw,49px);
+ line-height:1.4;
+ font-weight:900;
+ background:linear-gradient(120deg,#fff4b9,#ffc42d,#fff,#b47709);
+ background-clip:text;
+ -webkit-background-clip:text;
+ color:transparent;
+}
+.subtitle{
+ max-width:360px;
+ color:#aaa;
+ font-size:12px;
+ line-height:1.9;
+ margin:20px auto 30px;
+}
+.main-btn{
+ display:inline-block;
+ padding:16px 50px;
+ border-radius:12px;
+ background:linear-gradient(120deg,#fff0a3,#ffcc36,#b77a08);
+ color:#171006;
+ text-decoration:none;
+ font-size:14px;
+ font-weight:900;
+ letter-spacing:1px;
+ box-shadow:0 0 25px #d99c3150;
+}
+.main-btn:active{transform:scale(.95)}
+.login-text{
+ margin-top:20px;
+ color:#888;
+ font-size:11px;
+}
+.login-text a{color:#ffd15b;text-decoration:none}
+.features{
+ max-width:600px;
+ padding:20px 18px 60px;
+ margin:auto;
+}
+.section-title{
+ text-align:center;
+ font-family:Orbitron,sans-serif;
+ font-size:17px;
+ color:#ffda75;
+ margin-bottom:25px;
+}
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:14px;
+}
+.card{
+ padding:23px 12px;
+ text-align:center;
+ border:1px solid #b58b3940;
+ border-radius:15px;
+ background:linear-gradient(145deg,#21190d,#0e0c09);
+}
+.icon{font-size:32px;margin-bottom:12px}
+.card h3{
+ font-size:12px;
+ color:#f5cf72;
+ margin-bottom:8px;
+}
+.card p{
+ font-size:10px;
+ color:#999;
+ line-height:1.7;
+}
+.lightning{
+ position:fixed;
+ top:0;
+ right:12%;
+ width:2px;
+ height:300px;
+ background:linear-gradient(transparent,#ffd700,#fff,transparent);
+ box-shadow:0 0 20px #ffd700;
+ opacity:0;
+ pointer-events:none;
+ animation:flash 4s infinite;
+}
+@keyframes flash{
+ 0%,85%,100%{opacity:0}
+ 88%{opacity:.8}
+ 90%{opacity:.1}
+ 93%{opacity:.7}
+}
+footer{
+ border-top:1px solid #b58b3933;
+ padding:25px;
+ text-align:center;
+ font-size:10px;
+ color:#777;
+}
+footer strong{color:#e8bd59}
+</style>
+</head>
+
+<body>
+
+<div class="lightning"></div>
+
+<header>
+ <div class="logo">⚡ GAME<span>ZONE</span></div>
+ <div class="status">● PREMIUM</div>
+</header>
+
+<section class="hero">
+
+ <div class="crown">👑</div>
+
+ <div class="tag">WELCOME TO THE NEXT LEVEL</div>
+
+ <h1>PLAY SMART.<br>EARN REWARDS.</h1>
+
+ <p class="subtitle">
+ Welcome to GameZone Premium.
+ Explore exciting games, rewards and a smooth account experience.
+ </p>
+
+ <a href="login.html" class="main-btn">
+ ⚡ GET STARTED
+ </a>
+
+ <div class="login-text">
+ Already have an account?
+ <a href="login.html">Login Now</a>
+ </div>
+
+</section>
+
+<section class="features">
+
+ <h2 class="section-title">✦ PREMIUM FEATURES ✦</h2>
+
+ <div class="grid">
+
+  <div class="card">
+   <div class="icon">💰</div>
+   <h3>REWARDS</h3>
+   <p>Track your available rewards in one place.</p>
+  </div>
+
+  <div class="card">
+   <div class="icon">⚡</div>
+   <h3>FAST WITHDRAWAL</h3>
+   <p>Easy withdrawal request process.</p>
+  </div>
+
+  <div class="card">
+   <div class="icon">🔐</div>
+   <h3>SECURE ACCOUNT</h3>
+   <p>Personal account and login experience.</p>
+  </div>
+
+  <div class="card">
+   <div class="icon">👑</div>
+   <h3>VIP EXPERIENCE</h3>
+   <p>Enjoy a premium gaming interface.</p>
+  </div>
+
+ </div>
+</section>
+
+<footer>
+ <strong>⚡ GAMEZONE PREMIUM</strong>
+ <p style="margin-top:8px">© 2026 GameZone. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
