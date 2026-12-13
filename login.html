@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GameZone Login</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#222;color:white;font-family:Arial}
+.header{height:60px;background:#393939;display:flex;align-items:center;justify-content:space-between;padding:10px 18px}
+.logo{color:#e6bb48;font-size:21px;font-weight:bold}
+.back{font-size:25px}
+.lang{color:#d9ad46;font-size:14px}
+.intro{background:#333;padding:16px 22px 30px}
+.intro h2{font-size:19px;margin-bottom:12px}
+.intro p{font-size:12px;line-height:19px}
+.container{padding:16px 22px}
+.tabs{display:flex;border-bottom:1px solid #555;margin-bottom:28px}
+.tab{width:50%;text-align:center;padding:10px;color:#aaa;font-size:14px;cursor:pointer}
+.active{color:#e6bd53;border-bottom:2px solid #dfb84c}
+.field-title{font-size:15px;margin-bottom:12px}
+input:not([type=checkbox]){width:100%;height:52px;background:#333;border:0;border-radius:12px;color:white;font-size:14px;padding:14px;margin-bottom:22px;outline:none}
+input::placeholder{color:#bbb}
+.options{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#aaa;margin-bottom:28px}
+.options a{color:#d9b44c;text-decoration:none}
+button{width:100%;height:52px;border-radius:40px;font-size:18px;font-weight:bold;cursor:pointer}
+.login{border:0;background:linear-gradient(90deg,#f7df92,#d6a747);color:#805b20}
+.register{margin-top:18px;background:transparent;color:#e0b74d;border:1px solid #d4ae4b}
+.hidden{display:none}
+#message{margin-bottom:15px;color:#f5d47b;font-size:13px}
+</style>
+</head>
+<body>
+
+<header class="header">
+<span class="back">‹</span>
+<div class="logo">GAMEZONE</div>
+<span class="lang">🌐 EN</span>
+</header>
+
+<section class="intro">
+<h2 id="heading">Log in</h2>
+<p>Please log in with your phone number or email</p>
+<p>If you forgot your password, contact customer service.</p>
+</section>
+
+<div class="container">
+<div class="tabs">
+<div class="tab active" onclick="switchTab('phone',this)">☎<br>Phone Number</div>
+<div class="tab" onclick="switchTab('email',this)">✉<br>Email / Account</div>
+</div>
+
+<div id="message"></div>
+
+<form id="loginForm">
+<div id="phoneField">
+<div class="field-title">📱 Phone number</div>
+<input id="phone" type="tel" placeholder="Phone number" required>
+</div>
+
+<div id="emailField" class="hidden">
+<div class="field-title">✉ Email / Account</div>
+<input id="email" type="email" placeholder="Email address">
+</div>
+
+<div class="field-title">🔒 Password</div>
+<input id="password" type="password" placeholder="Password" required>
+
+<div class="options">
+<label><input type="checkbox" id="remember"> Remember password</label>
+<a href="#" onclick="alert('Contact customer service')">Forgot password?</a>
+</div>
+
+<button class="login" type="submit">Log in</button>
+<button class="register" type="button" onclick="showRegister()">Register</button>
+</form>
+
+<form id="registerForm" class="hidden">
+<div class="field-title">Create Account</div>
+<input type="tel" placeholder="Phone number" required>
+<input type="email" placeholder="Email address">
+<input type="password" placeholder="Create password" required>
+<input type="password" placeholder="Confirm password" required>
+<button class="login" type="submit">Create Account</button>
+<button class="register" type="button" onclick="showLogin()">Back to Login</button>
+</form>
+</div>
+
+<script>
+const accounts = [
+ {phone:"8798920376",password:"Tang2008"},
+ {phone:"7005491773",password:"Tang2008"}
+];
+
+let loginMode = "phone";
+
+function switchTab(mode,el){
+ loginMode=mode;
+ document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+ el.classList.add('active');
+ document.getElementById('phoneField').classList.toggle('hidden',mode!=='phone');
+ document.getElementById('emailField').classList.toggle('hidden',mode!=='email');
+ document.getElementById('phone').required=mode==='phone';
+ document.getElementById('email').required=mode==='email';
+}
+
+function showRegister(){
+ loginForm.classList.add('hidden');
+ registerForm.classList.remove('hidden');
+ heading.innerText='Register';
+}
+
+function showLogin(){
+ registerForm.classList.add('hidden');
+ loginForm.classList.remove('hidden');
+ heading.innerText='Log in';
+}
+
+loginForm.addEventListener('submit',function(e){
+ e.preventDefault();
+
+ const phone=document.getElementById('phone').value.trim();
+ const password=document.getElementById('password').value;
+
+ if(loginMode!=='phone'){
+  alert('Email login is not configured.');
+  return;
+ }
+
+ const account=accounts.find(a=>
+  a.phone===phone && a.password===password
+ );
+
+ if(account){
+  if(document.getElementById('remember').checked){
+   sessionStorage.setItem('gamezone_user',account.phone);
+  }
+  window.location.href='view.html';
+ }else{
+  document.getElementById('message').innerText='Invalid phone number or password!';
+ }
+});
+
+registerForm.addEventListener('submit',function(e){
+ e.preventDefault();
+ alert('Registration requires a connected backend and database.');
+});
+</script>
+</body>
+</html>

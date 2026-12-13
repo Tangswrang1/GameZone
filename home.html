@@ -1,0 +1,441 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>GameZone Arcade</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#2a2a2a;
+--header:#4a4a4a;
+--card:#363636;
+--gold:#F2CF52;
+--gold1:#f6dc86;
+--gold2:#e2b948;
+--ink:#3b2a05;
+--text:#fff;
+--muted:#aaa;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:#111;min-height:100%;font-family:'Roboto Condensed',Arial;color:white}
+body{display:flex;justify-content:center}
+button{font-family:inherit;border:0;cursor:pointer}
+.app{width:100%;max-width:430px;min-height:100vh;background:var(--bg);padding-bottom:100px;overflow-x:hidden}
+.header{height:80px;background:var(--header);display:flex;align-items:center;justify-content:space-between;padding:0 12px}
+.logo{font:700 25px Oswald;color:var(--gold);text-transform:uppercase;text-shadow:0 2px 3px #000}
+.welcome{font-size:14px;color:var(--gold2);margin-top:5px}
+.head-actions{display:flex;align-items:center;gap:9px}
+.notify{background:#333;color:var(--gold);font-size:22px;padding:9px 12px;border-radius:12px;position:relative}
+.notify:after{content:"";position:absolute;right:9px;top:7px;width:7px;height:7px;background:#ef493e;border-radius:50%}
+.coins{padding:10px 15px;border-radius:12px;background:linear-gradient(var(--gold1),var(--gold2));color:var(--ink);font-weight:bold}
+.section{padding:0 12px}
+.banner{margin-top:14px;height:147px;border-radius:14px;position:relative;overflow:hidden;border:1px solid #a78a36}
+.slide{position:absolute;inset:0;opacity:0;transition:.6s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.slide.on{opacity:1}
+.slide h2{font:700 32px Oswald;color:var(--gold)}
+.slide p{padding:5px 20px;border:1px solid var(--gold);border-radius:8px;background:#0008;font:700 15px Oswald}
+.deco{position:absolute;font-size:40px}
+.s1{background:linear-gradient(130deg,#1b1204,#64480d,#171006)}
+.s2{background:linear-gradient(130deg,#0d1424,#1f2f55,#0c1220)}
+.s3{background:linear-gradient(130deg,#0c1a10,#1e4a2a,#0b140d)}
+.dots{position:absolute;bottom:6px;left:0;right:0;display:flex;justify-content:center;gap:6px}
+.dots i{width:6px;height:6px;border-radius:50%;background:#ffffff66}
+.dots i.on{background:var(--gold);width:16px;border-radius:4px}
+.notice{display:flex;align-items:center;gap:10px;padding:14px 4px 10px}
+.notice svg{width:26px;height:26px;color:var(--gold);flex:none}
+.notice p{flex:1;font-size:13px}
+.btn-gold{border-radius:12px;padding:9px 16px;background:linear-gradient(var(--gold1),var(--gold2));color:var(--ink);font-weight:bold}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.q{height:78px;border-radius:14px;background:linear-gradient(var(--gold1),var(--gold2));color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:15px;font-weight:bold}
+.q span{font-size:30px}
+.q.done{opacity:.65}
+.heading{display:flex;align-items:center;gap:8px;margin:20px 0 10px;font-size:18px;font-weight:bold}
+.heading:before{content:"";width:4px;height:20px;background:var(--gold);border-radius:2px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.tab{flex:none;padding:8px 16px;border-radius:12px;background:var(--card);color:var(--muted);font-weight:bold}
+.tab.on{background:linear-gradient(var(--gold1),var(--gold2));color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.game{position:relative;border-radius:14px;background:var(--card);overflow:hidden;border:1px solid #f2cf5230;cursor:pointer}
+.art{height:78px;display:grid;place-items:center;font-size:44px;background:linear-gradient(var(--gold1),var(--gold2))}
+.meta{padding:7px 8px}
+.name{font-size:15px;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{font-size:12px;color:var(--muted);margin-top:3px;display:flex;justify-content:space-between}
+.sub b{color:var(--gold)}
+.tag{position:absolute;top:6px;left:6px;padding:2px 7px;border-radius:8px;background:#e5483a;font-size:11px;font-weight:bold;z-index:2}
+.board{background:var(--card);border-radius:14px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;padding:11px 14px;font-size:14px}
+.row+.row{border-top:1px solid #ffffff10}
+.rank{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#444}
+.row:nth-child(1) .rank{background:var(--gold);color:var(--ink)}
+.row:nth-child(2) .rank{background:#cfd4da;color:#333}
+.row:nth-child(3) .rank{background:#cd8b4a;color:#2b1700}
+.who{flex:1}
+.pts{color:var(--gold);font-weight:bold}
+.row.me{background:#f2cf521a}
+.fab{position:fixed;bottom:105px;right:max(12px,calc(50% - 203px));width:58px;height:58px;border-radius:50%;border:4px solid #fff3c4;background:conic-gradient(#e34b4b 0 25%,#f2cf52 0 50%,#3fae5b 0 75%,#4b7be3 0);z-index:5;animation:spin 6s linear infinite}
+.fab:after{content:"";position:absolute;inset:40%;border-radius:50%;background:#fff3c4}
+@keyframes spin{to{transform:rotate(360deg)}}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;height:76px;background:#1f1f1f;border-radius:22px 22px 0 0;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;padding:0 6px 10px;z-index:10;box-shadow:0 -4px 14px #0008}
+.nav button{background:none;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--muted)}
+.nav svg{width:27px;height:27px}
+.nav button.on{color:var(--gold)}
+.nav .center{position:relative;height:100%;color:var(--gold)}
+.orb{position:absolute;left:50%;top:-34px;transform:translateX(-50%);width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff1b0,#f2b92e 55%,#b9781a);border:4px solid #ffe28a;box-shadow:0 0 18px #f2cf52a6;display:grid;place-items:center;font:700 20px Oswald;color:#7a2d00}
+.nav .center span{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:12px;font-weight:bold}
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:#111;color:white;border:1px solid var(--gold);padding:10px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:50;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:40}
+.modal.show{display:flex}
+.box{width:min(340px,88vw);background:#333;border:1px solid var(--gold);border-radius:18px;padding:22px 18px;text-align:center}
+.box h3{font:700 22px Oswald;color:var(--gold)}
+.spinhead{display:flex;align-items:center;gap:15px;margin-bottom:18px}
+.spinback{background:#444;color:var(--gold);padding:7px 14px;border-radius:9px;font-size:23px}
+.wheel{width:200px;height:200px;margin:10px auto 14px;border-radius:50%;border:5px solid #fff3c4;background:conic-gradient(#e34b4b 0 12.5%,#f2cf52 0 25%,#3fae5b 0 37.5%,#4b7be3 0 50%,#e34b4b 0 62.5%,#f2cf52 0 75%,#3fae5b 0 87.5%,#4b7be3 0);transition:transform 3.2s cubic-bezier(.12,.7,.15,1)}
+.box p{font-size:14px;color:var(--muted);margin:10px 0 14px;min-height:20px}
+.btn-wide{width:100%;padding:12px;margin-top:8px}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header class="header">
+  <div>
+    <div class="logo">GameZone</div>
+    <div class="welcome">Welcome back, Player</div>
+  </div>
+  <div class="head-actions">
+    <button class="notify" id="notificationBtn">🔔</button>
+    <div class="coins">🪙 <b id="coinCount">250</b></div>
+  </div>
+</header>
+
+<main class="section">
+
+<div class="banner">
+  <div class="slide s1 on">
+    <span class="deco" style="left:14px;top:12px">🏆</span>
+    <span class="deco" style="right:14px;bottom:20px">🎮</span>
+    <h2>Weekend Cup</h2><p>Play, climb and win coins</p>
+  </div>
+  <div class="slide s2">
+    <span class="deco" style="left:14px;bottom:20px">🧩</span>
+    <span class="deco" style="right:14px;top:12px">⚡</span>
+    <h2>New Puzzles</h2><p>Fresh levels every day</p>
+  </div>
+  <div class="slide s3">
+    <span class="deco" style="left:14px;top:12px">🏎️</span>
+    <span class="deco" style="right:14px;bottom:20px">🏁</span>
+    <h2>Turbo Racing</h2><p>Beat your best lap</p>
+  </div>
+  <div class="dots"><i class="on"></i><i></i><i></i></div>
+</div>
+
+<div class="notice">
+<svg viewBox="0 0 28 28" fill="currentColor">
+<path d="M3 10h5l7-5v18l-7-5H3z"/>
+<path d="M18 9a6 6 0 0 1 0 10M21 6a10 10 0 0 1 0 16" fill="none" stroke="currentColor" stroke-width="2"/>
+</svg>
+<p>Free-to-play arcade. Coins are virtual and have no cash value.</p>
+<button class="btn-gold" id="detailBtn">Detail</button>
+</div>
+
+<div class="quick">
+<button class="q" id="dailyBtn"><span>🎁</span>Daily Gift</button>
+<button class="q" id="spinBtn"><span>🎡</span>Lucky Spin</button>
+<button class="q" id="friendBtn"><span>👥</span>Friends</button>
+</div>
+
+<div class="heading">Games</div>
+
+<div class="tabs" id="tabs">
+<button class="tab on" data-c="all">All</button>
+<button class="tab" data-c="puzzle">Puzzle</button>
+<button class="tab" data-c="racing">Racing</button>
+<button class="tab" data-c="action">Action</button>
+<button class="tab" data-c="trivia">Trivia</button>
+<button class="tab" data-c="board">Board</button>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<div class="heading">Leaderboard</div>
+<div class="board">
+<div class="row"><div class="rank">1</div><div class="who">Aarav K.</div><div class="pts">12,480</div></div>
+<div class="row"><div class="rank">2</div><div class="who">Meera S.</div><div class="pts">11,920</div></div>
+<div class="row"><div class="rank">3</div><div class="who">Dev P.</div><div class="pts">10,775</div></div>
+<div class="row me"><div class="rank">42</div><div class="who">You</div><div class="pts" id="myPts">250</div></div>
+</div>
+
+</main>
+
+<button class="fab" id="fab" aria-label="Lucky Spin"></button>
+
+<nav class="nav">
+<button class="on" data-n="Home">
+<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 15 16 5l12 10v12H4z"/><path d="M12 27v-8h8v8"/></svg>
+Home
+</button>
+
+<button data-n="Activity">
+<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="6" width="22" height="20" rx="5"/><path d="M5 17h8l2 3h2l2-3h8"/></svg>
+Activity
+</button>
+
+<button class="center" data-n="Play">
+<div class="orb">GO</div><span>Quick Play</span>
+</button>
+
+<button data-n="Rewards">
+<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="12" width="22" height="14" rx="2"/><path d="M16 12v14M4 12h24v-4H4zM16 8c-3-5-8-3-6 0M16 8c3-5 8-3 6 0"/></svg>
+Rewards
+</button>
+
+<button data-n="Account">
+<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="13" r="4"/><path d="M8 25c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg>
+Account
+</button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal" id="modal">
+<div class="box">
+<div class="spinhead">
+<button class="spinback" id="spinBack">←</button>
+<h3>Lucky Spin</h3>
+</div>
+<div class="wheel" id="wheel"></div>
+<p id="spinMsg">Spin once for free coins!</p>
+<button class="btn-gold btn-wide" id="doSpin">SPIN</button>
+<button class="tab btn-wide" id="closeModal">Close</button>
+</div>
+</div>
+
+</div>
+
+<script>
+(function(){
+
+var $=function(id){return document.getElementById(id)};
+
+var games=[
+{n:'Block Blast',c:'puzzle',i:'🧱',r:'4.8',t:'HOT'},
+{n:'Word Quest',c:'puzzle',i:'🔤',r:'4.6'},
+{n:'Gem Match',c:'puzzle',i:'💎',r:'4.7'},
+{n:'Turbo Rush',c:'racing',i:'🏎️',r:'4.5',t:'NEW'},
+{n:'Moto Dash',c:'racing',i:'🏍️',r:'4.4'},
+{n:'Kart Wars',c:'racing',i:'🏁',r:'4.3'},
+{n:'Sky Shooter',c:'action',i:'🚀',r:'4.6'},
+{n:'Ninja Run',c:'action',i:'🥷',r:'4.5',t:'HOT'},
+{n:'Tank Duel',c:'action',i:'🛡️',r:'4.2'},
+{n:'Quiz Blitz',c:'trivia',i:'🧠',r:'4.7'},
+{n:'Cricket Quiz',c:'trivia',i:'🏏',r:'4.6',t:'NEW'},
+{n:'Flag Master',c:'trivia',i:'🚩',r:'4.1'},
+{n:'Ludo Club',c:'board',i:'🎲',r:'4.5'},
+{n:'Chess Mini',c:'board',i:'♟️',r:'4.4'},
+{n:'Carrom Pro',c:'board',i:'⚪',r:'4.3'}
+];
+
+var coins=Number(localStorage.getItem('gz_coins'));
+if(!Number.isFinite(coins)||coins<0)coins=250;
+
+function setCoins(n){
+coins=n;
+localStorage.setItem('gz_coins',coins);
+$('coinCount').textContent=coins.toLocaleString();
+$('myPts').textContent=coins.toLocaleString();
+}
+
+setCoins(coins);
+
+function toast(msg){
+var t=$('toast');
+t.textContent=msg;
+t.classList.add('show');
+clearTimeout(toast.timer);
+toast.timer=setTimeout(function(){t.classList.remove('show')},2000);
+}
+
+// Game categories
+var current='all';
+
+function render(){
+var grid=$('grid');
+grid.innerHTML='';
+
+games.filter(function(g){
+return current==='all'||g.c===current;
+}).forEach(function(g){
+var d=document.createElement('div');
+d.className='game';
+
+var tag=g.t?'<div class="tag">'+g.t+'</div>':'';
+
+d.innerHTML=tag+
+'<div class="art"><span>'+g.i+'</span></div>'+
+'<div class="meta"><div class="name">'+g.n+'</div>'+
+'<div class="sub"><span>'+g.c+'</span><b>★ '+g.r+'</b></div></div>';
+
+d.onclick=function(){
+toast('Launching '+g.n+' demo');
+};
+
+grid.appendChild(d);
+});
+}
+
+render();
+
+$('tabs').addEventListener('click',function(e){
+var b=e.target.closest('.tab');
+if(!b)return;
+
+document.querySelectorAll('#tabs .tab').forEach(function(t){
+t.classList.remove('on');
+});
+
+b.classList.add('on');
+current=b.dataset.c;
+render();
+});
+
+// Banner slider
+var slides=document.querySelectorAll('.slide');
+var dots=document.querySelectorAll('.dots i');
+var si=0;
+
+setInterval(function(){
+slides[si].classList.remove('on');
+dots[si].classList.remove('on');
+
+si=(si+1)%slides.length;
+
+slides[si].classList.add('on');
+dots[si].classList.add('on');
+},3200);
+
+// Daily gift
+var today=new Date().toDateString();
+var claimed=localStorage.getItem('gz_daily')===today;
+
+if(claimed){
+$('dailyBtn').classList.add('done');
+}
+
+$('dailyBtn').onclick=function(){
+if(claimed){
+toast('Already claimed today!');
+return;
+}
+
+claimed=true;
+localStorage.setItem('gz_daily',today);
+this.classList.add('done');
+setCoins(coins+50);
+toast('+50 coins claimed!');
+};
+
+// Friends
+$('friendBtn').onclick=function(){
+toast('Invite friends feature coming soon');
+};
+
+// Detail
+$('detailBtn').onclick=function(){
+window.location.href='notice.html';
+};
+
+// Navigation
+var pages={
+Home:'home.html',
+Activity:'activity.html',
+Play:'play.html',
+Rewards:'rewards.html',
+Account:'account.html'
+};
+
+document.querySelector('.nav').addEventListener('click',function(e){
+var b=e.target.closest('button');
+if(!b)return;
+
+var page=b.dataset.n;
+
+if(pages[page]){
+window.location.href=pages[page];
+}
+});
+
+// Notifications
+$('notificationBtn').onclick=function(){
+window.location.href='notification.html';
+};
+
+// Lucky Spin
+var prizes=[10,20,30,50,10,20,30,100];
+var rotation=0;
+var spinning=false;
+var spinOpen=false;
+
+function openSpin(){
+if(spinning||spinOpen)return;
+
+spinOpen=true;
+$('modal').classList.add('show');
+
+history.pushState({gamezoneSpin:true},'','#spin');
+}
+
+function closeSpin(){
+if(!spinOpen)return;
+
+spinOpen=false;
+$('modal').classList.remove('show');
+
+if(location.hash==='#spin'){
+history.back();
+}
+}
+
+$('spinBtn').onclick=openSpin;
+$('fab').onclick=openSpin;
+$('spinBack').onclick=closeSpin;
+$('closeModal').onclick=closeSpin;
+
+window.addEventListener('popstate',function(){
+if(spinOpen){
+spinOpen=false;
+$('modal').classList.remove('show');
+}
+});
+
+$('doSpin').onclick=function(){
+if(spinning)return;
+
+spinning=true;
+$('doSpin').disabled=true;
+$('spinMsg').textContent='Spinning...';
+
+var idx=Math.floor(Math.random()*prizes.length);
+var prize=prizes[idx];
+
+rotation+=360*5+(360-(idx*45+22.5));
+
+$('wheel').style.transform='rotate('+rotation+'deg)';
+
+setTimeout(function(){
+setCoins(coins+prize);
+$('spinMsg').textContent='Congratulations! You won '+prize+' coins!';
+spinning=false;
+$('doSpin').disabled=false;
+},3300);
+};
+
+})();
+</script>
+</body>
+</html>

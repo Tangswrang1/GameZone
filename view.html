@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome to GameZone</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:#252525;color:#f4c928;font-family:Arial,sans-serif}
+body{display:grid;place-items:center;overflow:hidden}
+.welcome{text-align:center;padding:24px;animation:show .7s ease-out both}
+.logo{font-size:clamp(38px,12vw,64px);font-weight:900;letter-spacing:3px;text-shadow:0 0 18px #dcae16}
+.line{width:210px;height:4px;background:linear-gradient(90deg,transparent,#f4c928,transparent);margin:18px auto}
+.message{color:#fff;font-size:17px;letter-spacing:2px}
+.loading{width:150px;height:4px;background:#555;border-radius:10px;margin:30px auto 0;overflow:hidden}
+.loading span{display:block;height:100%;width:0;background:#f4c928;animation:load 2s linear forwards}
+@keyframes load{to{width:100%}}
+@keyframes show{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+</style>
+</head>
+<body>
+<main class="welcome">
+  <div class="logo">GAMEZONE</div>
+  <div class="line"></div>
+  <div class="message">WELCOME</div>
+  <div class="loading"><span></span></div>
+</main>
+<script>
+  window.setTimeout(function(){
+    window.location.replace("home.html");
+  },2000);
+</script>
+</body>
+</html>

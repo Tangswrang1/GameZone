@@ -1,0 +1,347 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deposit</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#111}
+body{font-family:Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;color:#f2f2f2}
+button{font-family:inherit;cursor:pointer}
+.app{position:relative;max-width:430px;height:100%;margin:0 auto;background:#2b2b2b;display:flex;flex-direction:column;overflow:hidden}
+
+.header{flex:none;height:52px;background:#484848;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 8px;position:relative}
+.header h1{position:absolute;left:0;right:0;margin:0;text-align:center;font-size:18px;font-weight:500;pointer-events:none}
+.back{width:44px;height:44px;background:none;border:0;display:flex;align-items:center;padding-left:6px;position:relative;z-index:2}
+.hist{background:none;border:0;color:#f2f2f2;font-size:13px;min-height:44px;padding:0;position:relative;z-index:2}
+
+.scroll{flex:1;min-height:0;overflow-y:auto;padding:0 12px 16px}
+
+.card{position:relative;height:140px;border-radius:12px;overflow:hidden;padding:14px;background:linear-gradient(120deg,#dcb560 0%,#ecd08a 38%,#f6e6b4 100%);color:#75480a}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 120% at 85% 0%,rgba(255,255,255,.35),rgba(255,255,255,0) 60%)}
+.card>*{position:relative}
+.bal-label{display:flex;align-items:center;gap:8px;font-size:14px}
+.bal-row{display:flex;align-items:center;gap:10px;margin-top:8px}
+.bal{font-size:28px;font-weight:700}
+.refresh{background:none;border:0;padding:0;width:44px;height:36px;display:flex;align-items:center}
+.chip{position:absolute;left:14px;bottom:16px}
+.stars{position:absolute;right:14px;bottom:16px;display:flex;gap:14px;font-size:15px;letter-spacing:3px}
+
+.methods{margin-top:16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tile{position:relative;height:96px;border:0;border-radius:8px;padding:0 2px;background:#353535;color:#b8b8b8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:13px;line-height:16px}
+.tile.on{background:linear-gradient(160deg,#f6e3a6 0%,#dcb468 55%,#c39640 100%);color:#6b430a}
+.badge{position:absolute;top:0;right:5px;width:30px;height:35px;background:#d9363e;color:#fff;font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
+
+.box{margin-top:10px;background:#353535;border-radius:12px;padding:13px 10px 18px}
+.box+.box{margin-top:20px}
+.box-title{display:flex;align-items:center;gap:10px;min-height:24px;margin-bottom:16px}
+.box-title h2{margin:0;font-size:16px;font-weight:400}
+.box-title.bold h2{font-size:17px;font-weight:700}
+.channel{display:block;width:165px;height:60px;border:0;border-radius:9px;text-align:left;padding:0 13px;font-size:14px;line-height:20px;color:#6b430a;background:linear-gradient(160deg,#f3dd9e 0%,#d9b062 55%,#c2943f 100%)}
+.channel-wrap{padding-bottom:10px}
+
+.amounts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px}
+.amt{position:relative;height:42px;border-radius:5px;background:none;border:1px solid #6a6a6a;color:#e3b24e;font-size:17px;display:flex;align-items:center;justify-content:center}
+.amt i{position:absolute;left:8px;top:50%;transform:translateY(-50%);font-style:normal;font-size:12px;color:#a8a8a8}
+.amt.on{background:linear-gradient(160deg,#f3dd9e,#d3a756);border-color:#e9c87a;color:#5c3706;font-weight:700}
+.amt.on i{color:#6b430a}
+
+.custom{display:flex;align-items:center;gap:8px;margin-top:16px;height:46px;border:1px solid #6a6a6a;border-radius:6px;padding:0 10px}
+.custom span{font-size:14px;color:#a8a8a8}
+.custom input{flex:1;min-width:0;background:none;border:0;outline:0;color:#e3b24e;font-size:15px;font-family:inherit}
+.custom input::placeholder{color:#8f8f8f}
+
+.bar{flex:none;height:70px;background:#303030;display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 12px}
+.bar .l1{font-size:13px;line-height:18px;color:#e6e6e6}
+.bar .l2{font-size:15px;line-height:20px;font-weight:700;color:#fff}
+.dep{width:84px;height:46px;border:0;border-radius:5px;font-size:15px;background:#5c6178;color:#f0f1f7}
+.dep.ready{background:linear-gradient(160deg,#f3dd9e,#c9993f);color:#5c3706;font-weight:700}
+
+.toast{position:absolute;left:24px;right:24px;bottom:86px;background:rgba(0,0,0,.88);color:#f2f2f2;font-size:13px;line-height:18px;text-align:center;padding:10px 14px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+
+/* QR popup */
+.qr-modal{display:none;position:absolute;inset:0;z-index:100;background:rgba(0,0,0,.88);align-items:center;justify-content:center;padding:20px}
+.qr-content{width:100%;max-width:340px;background:#353535;border-radius:12px;padding:20px;text-align:center}
+.qr-content h2{color:#e3b24e;font-size:18px;margin:0 0 15px}
+#qrcode{background:white;padding:12px;display:inline-block;border-radius:8px;min-width:234px;min-height:234px}
+.qr-amount{font-size:23px;font-weight:700;color:#e3b24e;margin:15px 0}
+.qr-close{width:100%;height:44px;border:0;border-radius:6px;background:linear-gradient(160deg,#f3dd9e,#c9993f);color:#5c3706;font-weight:bold;font-size:15px}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<div class="header">
+<button class="back" onclick="goBack()" aria-label="Back">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f2f2f2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M15 5l-7 7 7 7"/>
+</svg>
+</button>
+<h1>Deposit</h1>
+<button class="hist" onclick="showHistory()">Deposit history</button>
+</div>
+
+<div class="scroll">
+
+<div class="card">
+<div class="bal-label">
+<svg width="18" height="16" viewBox="0 0 24 22">
+<rect x="2" y="4" width="20" height="16" rx="3" fill="#e9a21e"/>
+<rect x="2" y="2" width="14" height="5" rx="2" fill="#f4c04a"/>
+<rect x="15" y="10" width="8" height="6" rx="2" fill="#b9741a"/>
+</svg>
+<span>Balance</span>
+</div>
+
+<div class="bal-row">
+<span class="bal" id="balance">₹0.35</span>
+<button class="refresh" id="refresh" aria-label="Refresh balance">
+<svg width="24" height="22" viewBox="0 0 24 24" fill="none" stroke="#75480a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M4 11V9a3 3 0 0 1 3-3h11"/>
+<path d="M15 3l3 3-3 3"/>
+<path d="M20 13v2a3 3 0 0 1-3 3H6"/>
+<path d="M9 21l-3-3 3-3"/>
+</svg>
+</button>
+</div>
+
+<svg class="chip" width="36" height="27" viewBox="0 0 36 27" fill="none">
+<rect x="1" y="1" width="34" height="25" rx="5" fill="#e9bf62" stroke="#b78627" stroke-width="1.5"/>
+<path d="M1 9h34M1 18h34M13 1v25M23 1v25" stroke="#b78627" stroke-width="1.2"/>
+<rect x="13" y="9" width="10" height="9" fill="#f3d58a" stroke="#b78627" stroke-width="1.2"/>
+</svg>
+<div class="stars"><span>****</span><span>****</span></div>
+</div>
+
+<div class="methods" id="methods"></div>
+
+<section class="box channel-wrap">
+<div class="box-title">
+<h2>Select channel</h2>
+</div>
+<button class="channel">
+<span id="chName">UPI-QR</span><br>
+Balance:200 - 50K
+</button>
+</section>
+
+<section class="box">
+<div class="box-title bold">
+<h2>Deposit amount</h2>
+</div>
+<div class="amounts" id="amounts"></div>
+<label class="custom">
+<span>₹</span>
+<input id="custom" inputmode="numeric" placeholder="Enter amount (200 - 50K)" aria-label="Deposit amount">
+</label>
+</section>
+
+</div>
+
+<div class="bar">
+<div>
+<div class="l1">Recharge Method:</div>
+<div class="l2" id="barMethod">UPI-QR</div>
+</div>
+<button class="dep" id="deposit">Deposit</button>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<div class="qr-modal" id="qrModal">
+<div class="qr-content">
+<h2>Scan & Pay</h2>
+<div id="qrcode"></div>
+<div class="qr-amount" id="qrAmount"></div>
+<p style="font-size:13px;color:#ccc">Scan QR code using any UPI app</p>
+<button class="qr-close" onclick="closeQR()">Close</button>
+</div>
+</div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+(function(){
+
+var UPI_ID='8798920376@fam';
+
+var ICONS={
+upiqr:'<svg width="44" height="44" viewBox="0 0 44 44"><rect x="2" y="1" width="40" height="11" rx="2" fill="#f2f2f2"/><text x="22" y="10" text-anchor="middle" font-size="9" font-weight="700" fill="#2b6fb5">UPI</text><rect x="9" y="15" width="26" height="26" fill="#f2f2f2"/><rect x="11" y="17" width="9" height="9" fill="#222"/><rect x="24" y="17" width="9" height="9" fill="#222"/><rect x="11" y="30" width="9" height="9" fill="#222"/></svg>',
+upiqrpay:'<svg width="44" height="44" viewBox="0 0 44 44"><text x="22" y="13" text-anchor="middle" font-size="14" font-weight="800" fill="#f08a24">UPI</text><rect x="9" y="22" width="26" height="20" fill="#f2f2f2"/><rect x="11" y="24" width="8" height="8" fill="#222"/><rect x="25" y="24" width="8" height="8" fill="#222"/></svg>',
+wake:'<svg width="44" height="44" viewBox="0 0 44 44"><path d="M17 12c0-3 2-6 5-6s5 3 5 6" fill="none" stroke="#7bbf3a" stroke-width="2.2"/><path d="M13 14h18l3 15c.5 4-3 7-12 7S9.5 33 10 29z" fill="#6aae2c"/></svg>',
+usdt:'<svg width="44" height="44" viewBox="0 0 44 44"><circle cx="21" cy="21" r="19" fill="#26a17b"/><text x="21" y="27" text-anchor="middle" font-size="17" fill="white">₮</text></svg>',
+arpay:'<svg width="44" height="44" viewBox="0 0 44 44"><path d="M22 4L5 40h9l8-17 8 17h9z" fill="#f2b21c"/></svg>'
+};
+
+var METHODS=[
+{id:'upiqr',label:'UPI-QR'},
+{id:'upiqrpay',label:'UPI-QRpay'},
+{id:'wake',label:'Wake UP-APP'},
+{id:'usdt',label:'USDT'},
+{id:'arpay',label:'ARPay',badge:true}
+];
+
+var AMOUNTS=[
+[200,'200'],[300,'300'],[400,'400'],
+[500,'500'],[1000,'1K'],[2000,'2K'],
+[3000,'3K'],[5000,'5K']
+];
+
+var state={method:'upiqr',amount:null};
+
+var methodsEl=document.getElementById('methods');
+var amountsEl=document.getElementById('amounts');
+var customEl=document.getElementById('custom');
+var depositEl=document.getElementById('deposit');
+var toastEl=document.getElementById('toast');
+var toastTimer;
+
+function label(){
+return METHODS.filter(function(m){
+return m.id===state.method;
+})[0].label;
+}
+
+function valid(){
+return state.amount!==null &&
+Number.isInteger(state.amount) &&
+state.amount>=200 &&
+state.amount<=50000;
+}
+
+function renderMethods(){
+methodsEl.innerHTML='';
+METHODS.forEach(function(m){
+var b=document.createElement('button');
+b.className='tile'+(m.id===state.method?' on':'');
+b.setAttribute('aria-pressed',m.id===state.method);
+b.innerHTML=(m.badge?'<span class="badge">+1%</span>':'')+
+ICONS[m.id]+'<span>'+m.label+'</span>';
+b.addEventListener('click',function(){
+state.method=m.id;
+update();
+});
+methodsEl.appendChild(b);
+});
+}
+
+function renderAmounts(){
+amountsEl.innerHTML='';
+AMOUNTS.forEach(function(a){
+var b=document.createElement('button');
+b.className='amt'+(state.amount===a[0]?' on':'');
+b.setAttribute('aria-pressed',state.amount===a[0]);
+b.innerHTML='<i>₹</i><span>'+a[1]+'</span>';
+b.addEventListener('click',function(){
+state.amount=a[0];
+update();
+});
+amountsEl.appendChild(b);
+});
+}
+
+function update(){
+renderMethods();
+renderAmounts();
+
+document.getElementById('chName').textContent=label();
+document.getElementById('barMethod').textContent=label();
+
+if(document.activeElement!==customEl){
+customEl.value=state.amount===null?'':String(state.amount);
+}
+
+depositEl.className='dep'+(valid()?' ready':'');
+}
+
+function toast(msg){
+toastEl.textContent=msg;
+toastEl.classList.add('show');
+clearTimeout(toastTimer);
+toastTimer=setTimeout(function(){
+toastEl.classList.remove('show');
+},2400);
+}
+
+/* BACK BUTTON */
+window.goBack=function(){
+if(history.length>1){
+history.back();
+}else{
+window.location.href='home.html';
+}
+};
+
+/* DEPOSIT AMOUNT */
+customEl.addEventListener('input',function(){
+var d=customEl.value.replace(/[^0-9]/g,'');
+state.amount=d===''?null:parseInt(d,10);
+customEl.value=d;
+renderAmounts();
+depositEl.className='dep'+(valid()?' ready':'');
+});
+
+/* DEPOSIT AND QR */
+depositEl.addEventListener('click',function(){
+
+if(!valid()){
+toast('Minimum deposit ₹200 required. Maximum ₹50,000.');
+return;
+}
+
+if(typeof QRCode==='undefined'){
+toast('QR service unavailable. Check internet connection.');
+return;
+}
+
+if(state.method!=='upiqr' && state.method!=='upiqrpay'){
+toast('Please select a UPI QR payment method.');
+return;
+}
+
+var upiLink='upi://pay?pa='+encodeURIComponent(UPI_ID)+
+'&pn='+encodeURIComponent('GameZone')+
+'&am='+state.amount+
+'&cu=INR';
+
+document.getElementById('qrcode').innerHTML='';
+
+new QRCode(document.getElementById('qrcode'),{
+text:upiLink,
+width:210,
+height:210,
+correctLevel:QRCode.CorrectLevel.H
+});
+
+document.getElementById('qrAmount').textContent='Pay ₹'+state.amount;
+
+document.getElementById('qrModal').style.display='flex';
+});
+
+/* CLOSE QR */
+window.closeQR=function(){
+document.getElementById('qrModal').style.display='none';
+};
+
+/* HISTORY */
+window.showHistory=function(){
+toast('Deposit history requires database connection.');
+};
+
+/* REFRESH */
+document.getElementById('refresh').addEventListener('click',function(){
+toast('Balance refreshed.');
+});
+
+update();
+
+})();
+</script>
+</body>
+</html>
