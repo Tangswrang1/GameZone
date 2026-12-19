@@ -1,14 +1,105 @@
+
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>notification</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MR GAME - Notifications</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#090909;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:17px;
+ background:#151515;
+ border-bottom:1px solid #b68b30;
+}
+h2{margin:0;color:#e8bd58;font-size:21px}
+button{
+ border:0;
+ border-radius:8px;
+ padding:11px 15px;
+ background:linear-gradient(135deg,#f8d778,#b77b18);
+ color:#17100a;
+ font-weight:bold;
+ cursor:pointer;
+}
+.top-buttons{display:flex;gap:8px}
+.container{padding:18px}
+.subtitle{color:#aaa;font-size:13px;margin-bottom:18px}
+.notice{
+ background:#171717;
+ border:1px solid #493718;
+ border-left:4px solid #d6a63e;
+ border-radius:12px;
+ padding:16px;
+ margin-bottom:13px;
+}
+.notice h3{color:#f1c75e;margin:0 0 8px;font-size:16px}
+.notice p{color:#ccc;font-size:14px;line-height:1.5;margin:0}
+.time{color:#8d8d8d;font-size:11px;margin-top:12px}
+.empty{text-align:center;color:#888;padding:40px 10px}
+</style>
 </head>
-
 <body>
-  spk koh
-</body>
 
+<header>
+ <h2>🔔 NOTIFICATIONS</h2>
+ <div class="top-buttons">
+  <button onclick="goBack()">← Back</button>
+  <button onclick="refreshPage()">⟳ Refresh</button>
+ </div>
+</header>
+
+<div class="container">
+ <div class="subtitle">MR GAME • Latest updates and announcements</div>
+
+ <div id="notifications">
+  <div class="notice">
+   <h3>🎮 Welcome to MR GAME</h3>
+   <p>Welcome! Enjoy your gaming experience and check this page for the latest updates.</p>
+   <div class="time">Welcome message</div>
+  </div>
+
+  <div class="notice">
+   <h3>📢 Important Notice</h3>
+   <p>Please keep your account password safe. Never share your login details with anyone.</p>
+   <div class="time">Account safety</div>
+  </div>
+
+  <div class="notice">
+   <h3>✨ New Updates</h3>
+   <p>Stay tuned for new games and exciting features coming soon!</p>
+   <div class="time">MR GAME Team</div>
+  </div>
+ </div>
+</div>
+
+<script>
+function goBack(){
+ if(window.history.length > 1){
+  window.history.back();
+ }else{
+  window.location.href="home.html";
+ }
+}
+
+function refreshPage(){
+ const btn=document.querySelectorAll("button")[1];
+ btn.textContent="Refreshing...";
+ btn.disabled=true;
+ setTimeout(()=>{
+  window.location.reload();
+ },300);
+}
+</script>
+
+</body>
 </html>

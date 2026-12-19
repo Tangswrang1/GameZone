@@ -1,14 +1,386 @@
+
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title></title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MR GAME - Ice Fishing</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:linear-gradient(145deg,#d9f4f7,#719ba9,#dff5f7);
+color:white;
+}
+header{
+background:#18313d;
+padding:12px;
+display:flex;
+align-items:center;
+gap:15px;
+}
+header a{color:#fff;text-decoration:none;font-size:24px}
+header b{color:#efc34e}
+.main{max-width:480px;margin:auto;padding:12px}
+.info{
+display:flex;justify-content:space-between;
+background:#24424e;padding:12px;
+border-radius:12px;font-size:13px;
+}
+.timerbox{
+display:flex;justify-content:center;
+margin:15px 0;
+}
+.circle{
+width:85px;height:85px;
+border-radius:50%;
+border:6px solid #e9b83c;
+background:#24424e;
+display:flex;align-items:center;
+justify-content:center;
+flex-direction:column;
+box-shadow:0 0 15px #fff8;
+}
+.circle strong{font-size:30px;color:#ffdb65}
+.circle small{font-size:10px}
+.wheelbox{
+width:min(85vw,370px);
+aspect-ratio:1;
+margin:12px auto;
+border:12px solid #395965;
+border-radius:50%;
+position:relative;
+box-shadow:0 0 0 5px #d8eef0,0 5px 18px #3337;
+}
+.wheel{
+width:100%;height:100%;
+border-radius:50%;
+background:repeating-conic-gradient(
+#eaf6f7 0deg 9deg,
+#6699aa 9deg 18deg
+);
+transition:transform 2s cubic-bezier(.12,.65,.2,1);
+}
+.pointer{
+position:absolute;
+top:-18px;left:calc(50% - 14px);
+border-left:14px solid transparent;
+border-right:14px solid transparent;
+border-top:28px solid #273c45;
+z-index:3;
+}
+.center{
+position:absolute;
+top:40%;left:30%;
+width:40%;height:20%;
+border-radius:50%;
+background:#d3edf0;
+border:5px solid #8eb9c3;
+color:#456b77;
+display:flex;align-items:center;
+justify-content:center;
+text-align:center;
+font-weight:bold;
+font-size:15px;
+}
+.result{
+text-align:center;
+font-size:21px;
+font-weight:bold;
+min-height:30px;
+color:#f9d65e;
+text-shadow:1px 2px 3px #555;
+}
+.betgrid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:9px;
+}
+.betbtn{
+border:2px solid #ffffff80;
+border-radius:12px;
+padding:15px 5px;
+font-size:14px;
+font-weight:bold;
+color:white;
+}
+.blue{background:#247fc0}
+.orange{background:#d88b26}
+.red{background:#c83e48}
+.bonus{background:#a65c36}
+.betbtn.active{outline:3px solid #ffdb55}
+.chips{
+display:flex;
+justify-content:center;
+gap:8px;
+margin:14px 0;
+}
+.chip{
+width:42px;height:42px;
+border-radius:50%;
+background:#284653;
+border:3px solid white;
+color:white;
+font-weight:bold;
+}
+.chip.active{border-color:#ffd84f}
+.place{
+width:100%;
+padding:14px;
+background:#e8b536;
+border:0;
+border-radius:11px;
+font-size:16px;
+font-weight:bold;
+}
+.stats{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:9px;margin:12px 0;
+}
+.stat{
+background:#203c49;
+padding:13px;
+border-radius:10px;
+text-align:center;
+font-size:12px;
+}
+.stat strong{
+display:block;color:#f5d05b;
+font-size:18px;margin-top:6px;
+}
+.history{
+background:#203c49;
+padding:13px;
+border-radius:12px;
+margin-top:12px;
+}
+.history h3{font-size:14px;color:#f5d05b}
+.item{
+display:flex;justify-content:space-between;
+border-bottom:1px solid #ffffff25;
+padding:10px 0;
+font-size:12px;
+}
+.win{color:#55ff9b!important}
+.notice{
+text-align:center;
+color:#29434b;
+font-size:11px;
+padding:15px;
+}
+</style>
 </head>
-
 <body>
-  
-</body>
 
+<header>
+<a href="home.html">←</a>
+<b>MR GAME PREMIUM</b>
+<span style="margin-left:auto">ICE FISHING</span>
+</header>
+
+<div class="main">
+
+<div class="info">
+<span>ROUND # <b id="round">1234</b></span>
+<span>VIRTUAL GAME</span>
+</div>
+
+<div class="timerbox">
+<div class="circle">
+<strong id="timer">6</strong>
+<small>SECONDS</small>
+</div>
+</div>
+
+<div class="wheelbox">
+<div class="pointer"></div>
+<div class="wheel" id="wheel"></div>
+<div class="center">ICE<br>FISHING</div>
+</div>
+
+<div class="result" id="result">PLACE YOUR BET</div>
+
+<div class="betgrid">
+<button class="betbtn blue" onclick="choose('LIL BLUES',this)">
+LIL' BLUES
+</button>
+<button class="betbtn orange" onclick="choose('BIG ORANGES',this)">
+BIG ORANGES
+</button>
+<button class="betbtn red" onclick="choose('HUGE REDS',this)">
+HUGE REDS
+</button>
+<button class="betbtn bonus" onclick="choose('ALL BONUSES',this)">
+ALL BONUSES
+</button>
+</div>
+
+<div style="text-align:center;color:#203c49;margin-top:15px;font-size:12px">
+SELECT VIRTUAL COINS
+</div>
+
+<div class="chips">
+<button class="chip active" onclick="setAmount(1,this)">1</button>
+<button class="chip" onclick="setAmount(5,this)">5</button>
+<button class="chip" onclick="setAmount(10,this)">10</button>
+<button class="chip" onclick="setAmount(25,this)">25</button>
+<button class="chip" onclick="setAmount(50,this)">50</button>
+<button class="chip" onclick="setAmount(100,this)">100</button>
+</div>
+
+<button class="place" onclick="placeBet()">CONFIRM BET</button>
+
+<div class="stats">
+<div class="stat">BALANCE<strong id="balance">1000</strong></div>
+<div class="stat">TOTAL BET<strong id="total">0</strong></div>
+</div>
+
+<div class="history">
+<h3>LIVE BET HISTORY</h3>
+<div id="history">No bets yet</div>
+</div>
+
+<div class="notice">
+MR GAME Premium • For entertainment only.<br>
+Virtual coins have no real-money value.
+</div>
+
+</div>
+
+<script>
+let round=1234;
+let time=6;
+let amount=1;
+let selected="";
+let balance=1000;
+let total=0;
+let bets=[];
+let locked=false;
+let rotation=0;
+
+const categories=[
+"LIL BLUES",
+"BIG ORANGES",
+"HUGE REDS",
+"ALL BONUSES"
+];
+
+function choose(name,btn){
+if(locked)return;
+selected=name;
+document.querySelectorAll(".betbtn")
+.forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+document.getElementById("result").innerText=
+"SELECTED: "+name;
+}
+
+function setAmount(n,btn){
+amount=n;
+document.querySelectorAll(".chip")
+.forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+}
+
+function placeBet(){
+if(locked)return alert("Round closed");
+if(!selected)return alert("Select a category first");
+if(balance<amount)return alert("Insufficient coins");
+
+balance-=amount;
+total+=amount;
+
+bets.unshift({
+round:round,
+category:selected,
+amount:amount,
+status:"PENDING"
+});
+
+document.getElementById("balance").innerText=balance;
+document.getElementById("total").innerText=total;
+showHistory();
+
+document.getElementById("result").innerText="BET PLACED!";
+}
+
+function showHistory(){
+document.getElementById("history").innerHTML=
+bets.slice(0,20).map(b=>`
+<div class="item">
+<span>Round ${b.round} • ${b.category}</span>
+<b>${b.amount} Coins</b>
+</div>
+`).join("");
+}
+
+function finishRound(){
+locked=true;
+document.getElementById("result").innerText="SPINNING...";
+
+let winning=categories[
+Math.floor(Math.random()*categories.length)
+];
+
+rotation+=1440+Math.floor(Math.random()*360);
+document.getElementById("wheel").style.transform=
+"rotate("+rotation+"deg)";
+
+setTimeout(()=>{
+let won=false;
+
+bets.filter(b=>b.round===round).forEach(b=>{
+if(b.category===winning){
+won=true;
+b.status="WIN";
+balance+=b.amount*2;
+}
+else{
+b.status="LOST";
+}
+});
+
+document.getElementById("balance").innerText=balance;
+showHistory();
+
+if(won){
+document.getElementById("result").innerText="🎉 YOU WIN!";
+document.getElementById("result").classList.add("win");
+}else{
+document.getElementById("result").innerText=
+"RESULT: "+winning;
+document.getElementById("result").classList.remove("win");
+}
+
+setTimeout(()=>{
+round++;
+time=6;
+total=0;
+locked=false;
+
+document.getElementById("round").innerText=round;
+document.getElementById("timer").innerText=6;
+document.getElementById("total").innerText=0;
+document.getElementById("result").innerText="PLACE YOUR BET";
+
+selected="";
+document.querySelectorAll(".betbtn")
+.forEach(b=>b.classList.remove("active"));
+
+},2200);
+
+},2100);
+}
+
+setInterval(()=>{
+if(locked)return;
+time--;
+document.getElementById("timer").innerText=time;
+if(time<=0)finishRound();
+},1000);
+</script>
+
+</body>
 </html>

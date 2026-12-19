@@ -219,221 +219,368 @@ Account
 </div>
 
 <script>
-(function(){
 
-var $=function(id){return document.getElementById(id)};
+(function () {
+  "use strict";
 
-var games=[
-{n:'Block Blast',c:'puzzle',i:'🧱',r:'4.8',t:'HOT'},
-{n:'Word Quest',c:'puzzle',i:'🔤',r:'4.6'},
-{n:'Gem Match',c:'puzzle',i:'💎',r:'4.7'},
-{n:'Turbo Rush',c:'racing',i:'🏎️',r:'4.5',t:'NEW'},
-{n:'Moto Dash',c:'racing',i:'🏍️',r:'4.4'},
-{n:'Kart Wars',c:'racing',i:'🏁',r:'4.3'},
-{n:'Sky Shooter',c:'action',i:'🚀',r:'4.6'},
-{n:'Ninja Run',c:'action',i:'🥷',r:'4.5',t:'HOT'},
-{n:'Tank Duel',c:'action',i:'🛡️',r:'4.2'},
-{n:'Quiz Blitz',c:'trivia',i:'🧠',r:'4.7'},
-{n:'Cricket Quiz',c:'trivia',i:'🏏',r:'4.6',t:'NEW'},
-{n:'Flag Master',c:'trivia',i:'🚩',r:'4.1'},
-{n:'Ludo Club',c:'board',i:'🎲',r:'4.5'},
-{n:'Chess Mini',c:'board',i:'♟️',r:'4.4'},
-{n:'Carrom Pro',c:'board',i:'⚪',r:'4.3'}
-];
+  const $ = id => document.getElementById(id);
 
-var coins=Number(localStorage.getItem('gz_coins'));
-if(!Number.isFinite(coins)||coins<0)coins=250;
+  // ADMIN PANEL SETTINGS
+  function loadAdmin() {
+    try {
+      return JSON.parse(
+        localStorage.getItem("gz_admin_settings") || "{}"
+      );
+    } catch (e) {
+      return {};
+    }
+  }
 
-function setCoins(n){
-coins=n;
-localStorage.setItem('gz_coins',coins);
-$('coinCount').textContent=coins.toLocaleString();
-$('myPts').textContent=coins.toLocaleString();
-}
+  const adminData = loadAdmin();
 
-setCoins(coins);
+  // WEBSITE NAME
+  if (adminData.siteName) {
+    const logo = document.querySelector(".logo");
+    if (logo) logo.textContent = adminData.siteName;
+    document.title = adminData.siteName + " Arcade";
+  }
 
-function toast(msg){
-var t=$('toast');
-t.textContent=msg;
-t.classList.add('show');
-clearTimeout(toast.timer);
-toast.timer=setTimeout(function(){t.classList.remove('show')},2000);
-}
+  // WELCOME MESSAGE
+  if (adminData.welcome) {
+    const welcome = document.querySelector(".welcome");
+    if (welcome) welcome.textContent = adminData.welcome;
+  }
 
-// Game categories
-var current='all';
+  // NOTICE
+  if (adminData.notice) {
+    const notice = document.querySelector(".notice p");
+    if (notice) notice.textContent = adminData.notice;
+  }
 
-function render(){
-var grid=$('grid');
-grid.innerHTML='';
+  // BANNERS
+  if (Array.isArray(adminData.banners)) {
+    document.querySelectorAll(".slide").forEach((slide, i) => {
+      const banner = adminData.banners[i];
+      if (!banner) return;
 
-games.filter(function(g){
-return current==='all'||g.c===current;
-}).forEach(function(g){
-var d=document.createElement('div');
-d.className='game';
+      const heading = slide.querySelector("h2");
+      const paragraph = slide.querySelector("p");
 
-var tag=g.t?'<div class="tag">'+g.t+'</div>':'';
+      if (heading) heading.textContent = banner[0] || "";
+      if (paragraph) paragraph.textContent = banner[1] || "";
+    });
+  }
 
-d.innerHTML=tag+
-'<div class="art"><span>'+g.i+'</span></div>'+
-'<div class="meta"><div class="name">'+g.n+'</div>'+
-'<div class="sub"><span>'+g.c+'</span><b>★ '+g.r+'</b></div></div>';
+  // GAMES
+  const defaultGames = [
+    {n:"Block Blast",c:"puzzle",i:"🧱",r:"4.8",t:"HOT"},
+    {n:"Word Quest",c:"puzzle",i:"🔤",r:"4.6"},
+    {n:"Gem Match",c:"puzzle",i:"💎",r:"4.7"},
+    {n:"Turbo Rush",c:"racing",i:"🏎️",r:"4.5",t:"NEW"},
+    {n:"Moto Dash",c:"racing",i:"🏍️",r:"4.4"},
+    {n:"Kart Wars",c:"racing",i:"🏁",r:"4.3"},
+    {n:"Sky Shooter",c:"action",i:"🚀",r:"4.6"},
+    {n:"Ninja Run",c:"action",i:"🥷",r:"4.5"},
+    {n:"Tank Duel",c:"action",i:"🛡️",r:"4.2"},
+    {n:"Quiz Blitz",c:"trivia",i:"🧠",r:"4.7"},
+    {n:"Cricket Quiz",c:"trivia",i:"🏏",r:"4.6"},
+    {n:"Flag Master",c:"trivia",i:"🚩",r:"4.1"},
+    {n:"Ludo Club",c:"board",i:"🎲",r:"4.5"},
+    {n:"Chess Mini",c:"board",i:"♟️",r:"4.4"},
+    {n:"Carrom Pro",c:"board",i:"⚪",r:"4.3"}
+  ];
 
-d.onclick=function(){
-toast('Launching '+g.n+' demo');
-};
+  let games = Array.isArray(adminData.games)
+    ? adminData.games
+    : defaultGames;
 
-grid.appendChild(d);
-});
-}
+  // COINS
+  let coins = Number(localStorage.getItem("gz_coins"));
 
-render();
+  if (!Number.isFinite(coins) || coins < 0) {
+    coins = 250;
+  }
 
-$('tabs').addEventListener('click',function(e){
-var b=e.target.closest('.tab');
-if(!b)return;
+  function setCoins(value) {
+    coins = Math.max(0, Number(value) || 0);
 
-document.querySelectorAll('#tabs .tab').forEach(function(t){
-t.classList.remove('on');
-});
+    localStorage.setItem("gz_coins", coins);
 
-b.classList.add('on');
-current=b.dataset.c;
-render();
-});
+    ["coinCount", "myPts"].forEach(id => {
+      const el = $(id);
+      if (el) el.textContent = coins.toLocaleString();
+    });
+  }
 
-// Banner slider
-var slides=document.querySelectorAll('.slide');
-var dots=document.querySelectorAll('.dots i');
-var si=0;
+  setCoins(coins);
 
-setInterval(function(){
-slides[si].classList.remove('on');
-dots[si].classList.remove('on');
+  // TOAST MESSAGE
+  function toast(message) {
+    const el = $("toast");
+    if (!el) return;
 
-si=(si+1)%slides.length;
+    el.textContent = message;
+    el.classList.add("show");
 
-slides[si].classList.add('on');
-dots[si].classList.add('on');
-},3200);
+    clearTimeout(toast.timer);
 
-// Daily gift
-var today=new Date().toDateString();
-var claimed=localStorage.getItem('gz_daily')===today;
+    toast.timer = setTimeout(() => {
+      el.classList.remove("show");
+    }, 2200);
+  }
 
-if(claimed){
-$('dailyBtn').classList.add('done');
-}
+  // GAME RENDER
+  let currentCategory = "all";
 
-$('dailyBtn').onclick=function(){
-if(claimed){
-toast('Already claimed today!');
-return;
-}
+  function renderGames() {
+    const grid = $("grid");
+    if (!grid) return;
 
-claimed=true;
-localStorage.setItem('gz_daily',today);
-this.classList.add('done');
-setCoins(coins+50);
-toast('+50 coins claimed!');
-};
+    grid.innerHTML = "";
 
-// Friends
-$('friendBtn').onclick=function(){
-toast('Invite friends feature coming soon');
-};
+    games
+      .filter(game =>
+        currentCategory === "all" ||
+        game.c === currentCategory
+      )
+      .forEach(game => {
+        const card = document.createElement("div");
+        card.className = "game";
 
-// Detail
-$('detailBtn').onclick=function(){
-window.location.href='notice.html';
-};
+        if (game.t) {
+          const tag = document.createElement("div");
+          tag.className = "tag";
+          tag.textContent = game.t;
+          card.appendChild(tag);
+        }
 
-// Navigation
-var pages={
-Home:'home.html',
-Activity:'activity.html',
-Play:'play.html',
-Rewards:'rewards.html',
-Account:'account.html'
-};
+        const art = document.createElement("div");
+        art.className = "art";
+        art.textContent = game.i || "🎮";
 
-document.querySelector('.nav').addEventListener('click',function(e){
-var b=e.target.closest('button');
-if(!b)return;
+        const meta = document.createElement("div");
+        meta.className = "meta";
 
-var page=b.dataset.n;
+        const name = document.createElement("div");
+        name.className = "name";
+        name.textContent = game.n || "Game";
 
-if(pages[page]){
-window.location.href=pages[page];
-}
-});
+        const sub = document.createElement("div");
+        sub.className = "sub";
 
-// Notifications
-$('notificationBtn').onclick=function(){
-window.location.href='notification.html';
-};
+        const category = document.createElement("span");
+        category.textContent = game.c || "game";
 
-// Lucky Spin
-var prizes=[10,20,30,50,10,20,30,100];
-var rotation=0;
-var spinning=false;
-var spinOpen=false;
+        const rating = document.createElement("b");
+        rating.textContent = "★ " + (game.r || "4.5");
 
-function openSpin(){
-if(spinning||spinOpen)return;
+        sub.append(category, rating);
+        meta.append(name, sub);
+        card.append(art, meta);
 
-spinOpen=true;
-$('modal').classList.add('show');
+        card.onclick = () => {
+          toast("Launching " + game.n + " demo");
+        };
 
-history.pushState({gamezoneSpin:true},'','#spin');
-}
+        grid.appendChild(card);
+      });
+  }
 
-function closeSpin(){
-if(!spinOpen)return;
+  renderGames();
 
-spinOpen=false;
-$('modal').classList.remove('show');
+  // CATEGORY BUTTONS
+  const tabs = $("tabs");
 
-if(location.hash==='#spin'){
-history.back();
-}
-}
+  if (tabs) {
+    tabs.addEventListener("click", event => {
+      const button = event.target.closest(".tab");
+      if (!button) return;
 
-$('spinBtn').onclick=openSpin;
-$('fab').onclick=openSpin;
-$('spinBack').onclick=closeSpin;
-$('closeModal').onclick=closeSpin;
+      document.querySelectorAll("#tabs .tab")
+        .forEach(tab => tab.classList.remove("on"));
 
-window.addEventListener('popstate',function(){
-if(spinOpen){
-spinOpen=false;
-$('modal').classList.remove('show');
-}
-});
+      button.classList.add("on");
+      currentCategory = button.dataset.c || "all";
 
-$('doSpin').onclick=function(){
-if(spinning)return;
+      renderGames();
+    });
+  }
 
-spinning=true;
-$('doSpin').disabled=true;
-$('spinMsg').textContent='Spinning...';
+  // BANNER SLIDER
+  const slides = document.querySelectorAll(".slide");
+  const dots = document.querySelectorAll(".dots i");
+  let slideIndex = 0;
 
-var idx=Math.floor(Math.random()*prizes.length);
-var prize=prizes[idx];
+  if (slides.length > 1) {
+    setInterval(() => {
+      slides[slideIndex].classList.remove("on");
 
-rotation+=360*5+(360-(idx*45+22.5));
+      if (dots[slideIndex]) {
+        dots[slideIndex].classList.remove("on");
+      }
 
-$('wheel').style.transform='rotate('+rotation+'deg)';
+      slideIndex = (slideIndex + 1) % slides.length;
 
-setTimeout(function(){
-setCoins(coins+prize);
-$('spinMsg').textContent='Congratulations! You won '+prize+' coins!';
-spinning=false;
-$('doSpin').disabled=false;
-},3300);
-};
+      slides[slideIndex].classList.add("on");
+
+      if (dots[slideIndex]) {
+        dots[slideIndex].classList.add("on");
+      }
+    }, 3200);
+  }
+
+  // DAILY GIFT
+  const today = new Date().toDateString();
+
+  let claimed = localStorage.getItem("gz_daily") === today;
+
+  const dailyButton = $("dailyBtn");
+
+  if (dailyButton) {
+    if (claimed) dailyButton.classList.add("done");
+
+    dailyButton.onclick = () => {
+      if (claimed) {
+        toast("Already claimed today!");
+        return;
+      }
+
+      let gift = Number(adminData.gift);
+
+      if (!Number.isFinite(gift) || gift < 0) {
+        gift = 50;
+      }
+
+      claimed = true;
+      localStorage.setItem("gz_daily", today);
+
+      dailyButton.classList.add("done");
+
+      setCoins(coins + gift);
+      toast("+" + gift + " coins claimed!");
+    };
+  }
+
+  // FRIEND BUTTON
+  if ($("friendBtn")) {
+    $("friendBtn").onclick = () => {
+      toast("Invite friends feature coming soon");
+    };
+  }
+
+  // NOTICE DETAILS
+  if ($("detailBtn")) {
+    $("detailBtn").onclick = () => {
+      location.href = "notice.html";
+    };
+  }
+
+  // NAVIGATION
+  const pages = {
+    Home: "home.html",
+    Activity: "activity.html",
+    Play: "play.html",
+    Rewards: "rewards.html",
+    Account: "account.html"
+  };
+
+  const nav = document.querySelector(".nav");
+
+  if (nav) {
+    nav.addEventListener("click", event => {
+      const button = event.target.closest("button");
+      if (!button) return;
+
+      const page = pages[button.dataset.n];
+
+      if (page) location.href = page;
+    });
+  }
+
+  // NOTIFICATIONS
+  if ($("notificationBtn")) {
+    $("notificationBtn").onclick = () => {
+      location.href = "notification.html";
+    };
+  }
+
+  // LUCKY SPIN
+  let prizes = Array.isArray(adminData.prizes)
+    ? adminData.prizes
+        .map(Number)
+        .filter(n => Number.isFinite(n) && n >= 0)
+    : [10,20,30,50,10,20,30,100];
+
+  if (!prizes.length) {
+    prizes = [10,20,30,50,10,20,30,100];
+  }
+
+  let spinning = false;
+  let rotation = 0;
+  let spinOpen = false;
+
+  function openSpin() {
+    if (spinning || spinOpen || !$("modal")) return;
+
+    spinOpen = true;
+    $("modal").classList.add("show");
+  }
+
+  function closeSpin() {
+    spinOpen = false;
+
+    if ($("modal")) {
+      $("modal").classList.remove("show");
+    }
+  }
+
+  if ($("spinBtn")) $("spinBtn").onclick = openSpin;
+  if ($("fab")) $("fab").onclick = openSpin;
+  if ($("spinBack")) $("spinBack").onclick = closeSpin;
+  if ($("closeModal")) $("closeModal").onclick = closeSpin;
+
+  if ($("doSpin")) {
+    $("doSpin").onclick = () => {
+      if (spinning) return;
+
+      spinning = true;
+      $("doSpin").disabled = true;
+
+      if ($("spinMsg")) {
+        $("spinMsg").textContent = "Spinning...";
+      }
+
+      const index = Math.floor(Math.random() * prizes.length);
+      const prize = prizes[index];
+
+      rotation += 1800 + 360 -
+        (index * 360 / prizes.length);
+
+      if ($("wheel")) {
+        $("wheel").style.transform =
+          "rotate(" + rotation + "deg)";
+      }
+
+      setTimeout(() => {
+        setCoins(coins + prize);
+
+        if ($("spinMsg")) {
+          $("spinMsg").textContent =
+            "Congratulations! You won " + prize + " coins!";
+        }
+
+        spinning = false;
+        $("doSpin").disabled = false;
+      }, 3300);
+    };
+  }
+
+  // RELOAD WHEN ADMIN SETTINGS CHANGE IN ANOTHER TAB
+  window.addEventListener("storage", event => {
+    if (event.key === "gz_admin_settings") {
+      location.reload();
+    }
+  });
 
 })();
 </script>

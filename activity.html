@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MR GAME - Activity</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#090909;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#151515;
+ padding:18px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid #b88b32;
+}
+h2{color:#eac15c;margin:0;font-size:21px}
+button,.back{
+ background:linear-gradient(135deg,#f8d778,#b77b18);
+ color:#17100a;
+ border:none;
+ padding:11px 17px;
+ border-radius:8px;
+ font-weight:bold;
+ text-decoration:none;
+ cursor:pointer;
+}
+.container{padding:18px}
+.subtitle{color:#999;font-size:13px;margin-bottom:20px}
+.activity{
+ background:#171717;
+ border:1px solid #493718;
+ border-radius:12px;
+ padding:16px;
+ margin-bottom:13px;
+ display:flex;
+ align-items:center;
+ gap:13px;
+}
+.icon{
+ width:42px;
+ height:42px;
+ border-radius:50%;
+ background:#332714;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:20px;
+}
+.details{flex:1}
+.details h3{font-size:15px;margin:0 0 6px;color:#f0c45d}
+.details p{font-size:12px;color:#999;margin:0}
+.amount{font-weight:bold;color:#eac15c;font-size:14px}
+.empty{
+ text-align:center;
+ padding:40px 10px;
+ color:#888;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <h2>📊 ACTIVITY</h2>
+ <a class="back" href="home.html">← Back</a>
+</header>
+
+<div class="container">
+
+ <div class="subtitle">
+ MR GAME • Your recent account activity
+ </div>
+
+ <div id="activityList">
+
+  <div class="activity">
+   <div class="icon">🎮</div>
+   <div class="details">
+    <h3>Game Played</h3>
+    <p>Welcome to MR GAME</p>
+   </div>
+   <div class="amount">Completed</div>
+  </div>
+
+  <div class="activity">
+   <div class="icon">👤</div>
+   <div class="details">
+    <h3>Account Created</h3>
+    <p>Your account is ready</p>
+   </div>
+   <div class="amount">Success</div>
+  </div>
+
+ </div>
+
+</div>
+
+</body>
+</html>
