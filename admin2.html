@@ -1,0 +1,395 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GAMEZONE ADMIN</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif}
+header{background:#222;padding:17px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d8aa39}
+.logo{font-size:22px;color:#f2cf52;font-weight:bold}
+button{
+ border:0;border-radius:8px;padding:11px 15px;
+ background:linear-gradient(#f6dc86,#d5a52f);
+ color:#382600;font-weight:bold;cursor:pointer
+}
+input,select,textarea{
+ width:100%;padding:12px;margin:7px 0 15px;
+ background:#222;color:white;border:1px solid #665021;
+ border-radius:8px;outline:none
+}
+textarea{min-height:75px;resize:vertical}
+label{color:#eac65e;font-size:13px}
+.container{padding:15px;max-width:650px;margin:auto}
+.card{background:#202020;border:1px solid #51401e;border-radius:13px;padding:16px;margin-bottom:15px}
+h2{color:#f2cf52;font-size:19px;margin-top:0}
+h3{color:#f2cf52;font-size:16px}
+.hidden{display:none}
+.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:15px}
+.menu button{padding:14px 5px}
+.item{background:#292929;border-radius:9px;padding:12px;margin:9px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.item small{color:#aaa}
+.item button{padding:8px;font-size:12px}
+.danger{background:#a8332d;color:white}
+.secondary{background:#444;color:white}
+#login{max-width:400px;margin:70px auto;padding:20px}
+#message{color:#f2cf52;font-size:13px;margin-top:10px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">GAMEZONE ADMIN</div>
+ <button onclick="location.href='home.html'">HOME</button>
+</header>
+
+<div id="login" class="card">
+ <h2>ADMIN LOGIN</h2>
+ <label>Username</label>
+ <input id="username" placeholder="Admin username">
+ <label>Password</label>
+ <input id="password" type="password" placeholder="Admin password">
+ <button onclick="login()">LOGIN</button>
+ <p id="message"></p>
+</div>
+
+<div id="panel" class="container hidden">
+
+ <div class="card">
+  <h2>ADMIN DASHBOARD</h2>
+  <p>Website management panel</p>
+  <button onclick="logout()" class="danger">LOGOUT</button>
+ </div>
+
+ <div class="menu">
+  <button onclick="show('website')">Website Settings</button>
+  <button onclick="show('games')">Game Management</button>
+  <button onclick="show('banner')">Banner Settings</button>
+  <button onclick="show('notice')">Notice Settings</button>
+  <button onclick="show('gift')">Daily Gift</button>
+  <button onclick="show('spin')">Lucky Spin</button>
+  <button onclick="show('notifications')">Notifications</button>
+ </div>
+
+ <section id="website" class="card">
+  <h2>Website Settings</h2>
+  <label>Website Name</label>
+  <input id="siteName" placeholder="GAMEZONE">
+  <label>Welcome Message</label>
+  <input id="welcome" placeholder="Welcome back, Player">
+  <button onclick="saveWebsite()">SAVE SETTINGS</button>
+ </section>
+
+ <section id="games" class="card hidden">
+  <h2>Game Management</h2>
+  <label>Game Name</label>
+  <input id="gameName" placeholder="Enter game name">
+  <label>Category</label>
+  <select id="gameCategory">
+   <option value="puzzle">Puzzle</option>
+   <option value="racing">Racing</option>
+   <option value="action">Action</option>
+   <option value="trivia">Trivia</option>
+   <option value="board">Board</option>
+  </select>
+  <label>Game Icon (Emoji)</label>
+  <input id="gameIcon" placeholder="🎮">
+  <label>Rating</label>
+  <input id="gameRating" type="number" min="0" max="5" step=".1" value="4.5">
+  <button onclick="addGame()">ADD GAME</button>
+  <div id="gameList"></div>
+ </section>
+
+ <section id="banner" class="card hidden">
+  <h2>Banner Settings</h2>
+  <label>Banner 1 Title</label>
+  <input id="banner1">
+  <label>Banner 1 Description</label>
+  <input id="bannerText1">
+  <label>Banner 2 Title</label>
+  <input id="banner2">
+  <label>Banner 2 Description</label>
+  <input id="bannerText2">
+  <label>Banner 3 Title</label>
+  <input id="banner3">
+  <label>Banner 3 Description</label>
+  <input id="bannerText3">
+  <button onclick="saveBanner()">SAVE BANNERS</button>
+ </section>
+
+ <section id="notice" class="card hidden">
+  <h2>Notice Settings</h2>
+  <textarea id="noticeText" placeholder="Enter homepage notice"></textarea>
+  <button onclick="saveNotice()">UPDATE NOTICE</button>
+ </section>
+
+ <section id="gift" class="card hidden">
+  <h2>Daily Gift Settings</h2>
+  <label>Daily Gift Virtual Coins</label>
+  <input id="giftCoins" type="number" min="0">
+  <button onclick="saveGift()">SAVE GIFT</button>
+ </section>
+
+ <section id="spin" class="card hidden">
+  <h2>Lucky Spin Rewards</h2>
+  <label>Prize values (comma separated)</label>
+  <input id="spinPrizes" placeholder="10,20,30,50,100">
+  <button onclick="saveSpin()">SAVE PRIZES</button>
+ </section>
+
+ <section id="notifications" class="card hidden">
+  <h2>Notifications Management</h2>
+  <label>Notification Title</label>
+  <input id="notificationTitle" placeholder="Notification title">
+  <label>Notification Message</label>
+  <textarea id="notificationMessage"></textarea>
+  <button onclick="addNotification()">ADD NOTIFICATION</button>
+  <div id="notificationList"></div>
+ </section>
+
+ <div class="card">
+  <button class="secondary" onclick="exportData()">BACKUP SETTINGS</button>
+  <button class="secondary" onclick="importData()">RESTORE BACKUP</button>
+  <input type="file" id="backupFile" accept=".json" class="hidden">
+ </div>
+
+</div>
+
+<script>
+const KEY="gz_admin_settings";
+const ADMIN_USER="Tang";
+const ADMIN_PASS="Tang2008";
+
+let data={
+ siteName:"GAMEZONE",
+ welcome:"Welcome back, Player",
+ games:[
+ {n:"Block Blast",c:"puzzle",i:"🧱",r:4.8},
+ {n:"Word Quest",c:"puzzle",i:"🔤",r:4.6},
+ {n:"Gem Match",c:"puzzle",i:"💎",r:4.7},
+ {n:"Turbo Rush",c:"racing",i:"🏎️",r:4.5},
+ {n:"Moto Dash",c:"racing",i:"🏍️",r:4.4},
+ {n:"Kart Wars",c:"racing",i:"🏁",r:4.3},
+ {n:"Sky Shooter",c:"action",i:"🚀",r:4.6},
+ {n:"Ninja Run",c:"action",i:"🥷",r:4.5}
+ ],
+ banners:[
+ ["Weekend Cup","Play, climb and win coins"],
+ ["New Puzzles","Fresh levels every day"],
+ ["Turbo Racing","Beat your best lap"]
+ ],
+ notice:"Free-to-play arcade. Coins are virtual and have no cash value.",
+ gift:50,
+ prizes:[10,20,30,50,10,20,30,100],
+ notifications:[]
+};
+
+function load(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(KEY));
+  if(saved)data={...data,...saved};
+ }catch(e){}
+}
+
+function save(){
+ localStorage.setItem(KEY,JSON.stringify(data));
+}
+
+function login(){
+ if(document.getElementById("username").value===ADMIN_USER &&
+ document.getElementById("password").value===ADMIN_PASS){
+  sessionStorage.setItem("gz_admin_login","yes");
+  openPanel();
+ }else{
+  document.getElementById("message").textContent="Incorrect username or password!";
+ }
+}
+
+function openPanel(){
+ document.getElementById("login").classList.add("hidden");
+ document.getElementById("panel").classList.remove("hidden");
+ fill();
+}
+
+function logout(){
+ sessionStorage.removeItem("gz_admin_login");
+ location.reload();
+}
+
+function show(id){
+ document.querySelectorAll("#panel section").forEach(s=>s.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+}
+
+function fill(){
+ siteName.value=data.siteName;
+ welcome.value=data.welcome;
+ noticeText.value=data.notice;
+ giftCoins.value=data.gift;
+ spinPrizes.value=data.prizes.join(",");
+ data.banners.forEach((b,i)=>{
+  document.getElementById("banner"+(i+1)).value=b[0];
+  document.getElementById("bannerText"+(i+1)).value=b[1];
+ });
+ renderGames();
+ renderNotifications();
+}
+
+function saveWebsite(){
+ data.siteName=siteName.value.trim();
+ data.welcome=welcome.value.trim();
+ save();alert("Website settings saved!");
+}
+
+function addGame(){
+ let n=gameName.value.trim();
+ if(!n)return alert("Enter game name");
+ data.games.push({
+  n:n,c:gameCategory.value,
+  i:gameIcon.value.trim()||"🎮",
+  r:Math.min(5,Math.max(0,Number(gameRating.value)||0))
+ });
+ gameName.value="";
+ save();renderGames();
+}
+
+function renderGames(){
+ gameList.innerHTML="";
+ data.games.forEach((g,i)=>{
+  let div=document.createElement("div");
+  div.className="item";
+  let info=document.createElement("div");
+  let title=document.createElement("b");
+  title.textContent=g.i+" "+g.n;
+  let small=document.createElement("small");
+  small.textContent=" | "+g.c+" | ★ "+g.r;
+  info.append(title,document.createElement("br"),small);
+  let actions=document.createElement("div");
+  let edit=document.createElement("button");
+  edit.textContent="EDIT";
+  edit.onclick=()=>editGame(i);
+  let del=document.createElement("button");
+  del.textContent="DELETE";
+  del.className="danger";
+  del.onclick=()=>deleteGame(i);
+  actions.append(edit,del);
+  div.append(info,actions);
+  gameList.append(div);
+ });
+}
+
+function editGame(i){
+ let g=data.games[i];
+ let n=prompt("Game name:",g.n);
+ if(n===null)return;
+ let icon=prompt("Game icon:",g.i);
+ if(icon===null)return;
+ let category=prompt("Category:",g.c);
+ if(category===null)return;
+ let rating=prompt("Rating:",g.r);
+ if(rating===null)return;
+ g.n=n.trim()||g.n;
+ g.i=icon.trim()||g.i;
+ g.c=category.trim()||g.c;
+ g.r=Math.min(5,Math.max(0,Number(rating)||0));
+ save();renderGames();
+}
+
+function deleteGame(i){
+ if(confirm("Delete this game?")){
+  data.games.splice(i,1);save();renderGames();
+ }
+}
+
+function saveBanner(){
+ data.banners=[
+ [banner1.value,bannerText1.value],
+ [banner2.value,bannerText2.value],
+ [banner3.value,bannerText3.value]
+ ];
+ save();alert("Banners saved!");
+}
+
+function saveNotice(){
+ data.notice=noticeText.value;
+ save();alert("Notice updated!");
+}
+
+function saveGift(){
+ data.gift=Math.max(0,Number(giftCoins.value)||0);
+ save();alert("Daily gift saved!");
+}
+
+function saveSpin(){
+ let values=spinPrizes.value.split(",").map(x=>Number(x.trim()));
+ if(!values.length||values.some(x=>!Number.isFinite(x)||x<0)){
+  return alert("Enter valid prize values");
+ }
+ data.prizes=values;save();alert("Spin prizes saved!");
+}
+
+function addNotification(){
+ let title=notificationTitle.value.trim();
+ let message=notificationMessage.value.trim();
+ if(!title||!message)return alert("Enter title and message");
+ data.notifications.unshift({title,message,date:new Date().toLocaleString()});
+ notificationTitle.value="";
+ notificationMessage.value="";
+ save();renderNotifications();
+}
+
+function renderNotifications(){
+ notificationList.innerHTML="";
+ data.notifications.forEach((n,i)=>{
+  let div=document.createElement("div");
+  div.className="item";
+  let info=document.createElement("div");
+  let title=document.createElement("b");
+  title.textContent=n.title;
+  let msg=document.createElement("small");
+  msg.textContent=n.message;
+  info.append(title,document.createElement("br"),msg);
+  let del=document.createElement("button");
+  del.className="danger";
+  del.textContent="DELETE";
+  del.onclick=()=>{
+   data.notifications.splice(i,1);
+   save();renderNotifications();
+  };
+  div.append(info,del);
+  notificationList.append(div);
+ });
+}
+
+function exportData(){
+ let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ let a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);
+ a.download="gamezone-backup.json";
+ a.click();
+ URL.revokeObjectURL(a.href);
+}
+
+function importData(){
+ backupFile.click();
+}
+
+backupFile.addEventListener("change",async function(){
+ const file=this.files[0];
+ if(!file)return;
+ try{
+  let imported=JSON.parse(await file.text());
+  if(!imported||!Array.isArray(imported.games))throw Error();
+  data={...data,...imported};
+  save();fill();alert("Backup restored!");
+ }catch(e){alert("Invalid backup file");}
+ this.value="";
+});
+
+load();
+if(sessionStorage.getItem("gz_admin_login")==="yes")openPanel();
+</script>
+</body>
+</html>
