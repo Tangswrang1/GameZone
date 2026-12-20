@@ -88,7 +88,7 @@
         <span>Available balance</span>
       </div>
       <div class="bal-row">
-        <span class="bal">₹0.35</span>
+        <span class="bal">₹5470.35</span>
         <button class="refresh" aria-label="Refresh balance" id="refresh">
           <svg width="24" height="22" viewBox="0 0 24 24" fill="none" stroke="#75480a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11V9a3 3 0 0 1 3-3h11"/><path d="M15 3l3 3-3 3"/><path d="M20 13v2a3 3 0 0 1-3 3H6"/><path d="M9 21l-3-3 3-3"/></svg>
         </button>
@@ -144,7 +144,7 @@
 
       <div class="rule">
         <svg width="14" height="14" viewBox="0 0 14 14" style="flex:none;margin-top:3px" aria-hidden="true"><path d="M7 1l6.500 11.500h-13z" fill="#e3b24e"/></svg>
-        <span>Need to bet <b>₹0.07</b> to be able to withdraw</span>
+        <span>Need to bet <b>₹20.00</b> to be able to withdraw</span>
       </div>
     </section>
   </div>
@@ -235,16 +235,18 @@
   document.getElementById('all').addEventListener('click', function () {
     state.amount = WITHDRAWABLE > 0 ? WITHDRAWABLE : null;
     update();
-    if (WITHDRAWABLE <= 0) toast('No withdrawable balance (demo).');
+    if (WITHDRAWABLE <= 0) toast('Please wait a few minutes Server loading....');
   });
   document.getElementById('acct').addEventListener('click', function () { toast('Account selection (demo).'); });
   document.getElementById('refresh').addEventListener('click', function () { toast('Balance refreshed (demo).'); });
   wdEl.addEventListener('click', function () {
-    if (valid()) toast('Demo only: ' + money(state.amount) + ' via ' + tab().label + '. No money is moved.');
+    if (valid()) toast('withdrawback: ' + money(state.amount) + ' via ' + tab().label + '. wait a few minutes.');
     else toast('Enter an amount between 500 and 50K.');
   });
 
   update();
+    }
+  }
 })();
 </script>
 </body>

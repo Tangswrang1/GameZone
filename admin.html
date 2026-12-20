@@ -1,760 +1,269 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#080808">
-<title>GAMEZONE | Admin Control</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin - GameZone</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#080808;--gold:#e8c56e;--muted:#a49a84;--line:#332a18}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at top,#211a0c 0,#090909 42%,#050505 100%);color:#f4f0e7;font:15px system-ui,Arial;min-height:100vh}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer;border:0}
-.gold{background:linear-gradient(135deg,#f7dfa0,#d4a94d 55%,#a87924);color:#211707;font-weight:800;border-radius:11px;padding:12px 16px;box-shadow:0 5px 18px #c89a3828}
-.ghost{background:#242018;color:var(--gold);border:1px solid #574523;border-radius:10px;padding:10px 13px}
-.danger{background:#3a1919;color:#ffb0b0;border:1px solid #743535;border-radius:9px;padding:8px 10px}
-.success{background:#143323;color:#a8f0c5;border:1px solid #286345;border-radius:9px;padding:8px 10px}
-#loginView{min-height:100dvh;display:grid;place-items:center;padding:22px}
-.login-card{width:min(100%,410px);padding:30px 24px;background:linear-gradient(155deg,#19160f,#101010 55%);border:1px solid #6a5124;border-radius:24px;box-shadow:0 25px 80px #000b}
-.crown{font-size:35px;color:var(--gold);text-align:center}
-.brand{text-align:center;color:var(--gold);font-size:26px;font-weight:900;letter-spacing:3px;margin:5px 0}
-.sub{text-align:center;color:var(--muted);font-size:11px;letter-spacing:3px;margin-bottom:28px}
-label{display:block;color:#c9bd9e;font-size:12px;margin:14px 0 7px}
-input,textarea,select{width:100%;background:#090909;color:#f7f0df;border:1px solid #493b22;border-radius:10px;padding:13px;outline:none}
-input:focus,textarea:focus,select:focus{border-color:var(--gold)}
-.login-card .gold{width:100%;margin-top:22px}
-.hint{text-align:center;color:#827965;font-size:11px;margin-top:18px}
-.error{color:#ff9292;font-size:12px;min-height:18px;margin-top:9px}
-#app{display:none;max-width:1200px;margin:auto;padding:16px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 15px;border:1px solid var(--line);background:#111;border-radius:16px;margin-bottom:15px}
-.top .brand{margin:0;text-align:left;font-size:19px;letter-spacing:2px}
-.top small{color:var(--muted)}
-.layout{display:grid;grid-template-columns:220px 1fr;gap:15px}
-.side,.content,.card{background:linear-gradient(145deg,#171717,#101010);border:1px solid var(--line);border-radius:16px}
-.side{padding:12px;height:max-content;position:sticky;top:12px}
-.nav{display:block;width:100%;text-align:left;padding:12px;border-radius:10px;color:#cfc5ad;background:transparent;margin:3px 0}
-.nav.active,.nav:hover{background:#2a2111;color:var(--gold);border:1px solid #594522}
-.content{padding:17px;min-height:75vh}
-.page{display:none}
-.page.active{display:block}
-.pagehead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-h1{font-size:21px;margin:0;color:var(--gold)}
-h2{font-size:16px;color:var(--gold);margin:8px 0 14px}
-.muted{color:var(--muted);font-size:12px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.stat{background:#0c0c0c;border:1px solid #40331d;border-radius:13px;padding:14px}
-.stat span{display:block;color:var(--muted);font-size:11px}
-.stat b{display:block;color:var(--gold);font-size:23px;margin-top:6px}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.card{padding:14px;margin:10px 0}
-.field{margin:10px 0}
-.field label{margin-top:0}
-.actions{display:flex;gap:7px;flex-wrap:wrap}
-.tablewrap{overflow:auto;border:1px solid #3c321f;border-radius:12px}
-table{width:100%;border-collapse:collapse;min-width:580px}
-th,td{text-align:left;padding:11px;border-bottom:1px solid #302819;font-size:12px}
-th{color:var(--gold);background:#17130c}
-td{color:#ddd}
-.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#302818;color:var(--gold);font-size:10px}
-.pill.pending{background:#3c2e12;color:#f4d58a}
-.pill.approved{background:#153323;color:#a8efc4}
-.pill.rejected{background:#3a1919;color:#ffaaaa}
-.empty{color:#887f6c;padding:15px;text-align:center}
-.notice{background:#2a2111;border:1px solid #624c25;padding:12px;border-radius:10px;color:#f2d99c}
-.logo-preview{width:76px;height:76px;object-fit:contain;background:#080808;border:1px solid #574523;border-radius:13px;padding:6px;margin-top:8px}
-.hide{display:none!important}
-.item{background:#242424;border:1px solid #40331d;border-radius:10px;padding:12px;margin:9px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.item small{display:block;color:#aaa;margin-top:4px}
-@media(max-width:760px){
-#app{padding:10px}
-.layout{grid-template-columns:1fr}
-.side{position:static;display:flex;overflow:auto;gap:5px;padding:7px}
-.nav{white-space:nowrap;width:auto;margin:0;padding:10px;font-size:12px}
-.stats{grid-template-columns:repeat(2,1fr)}
-.content{padding:13px}
-.top{padding:11px}
-.grid2{grid-template-columns:1fr}
-}
+:root{--bg:#120f09;--card:#1f1a10;--line:rgba(242,207,82,.22);--gold:#f2cf52;--gold1:#f8e6a2;--gold2:#d9a93a;--gold3:#a87a1c;--ink:#2e2004;--text:#f6f0df;--muted:#a99d82;--red:#ef5a4a;--gg:linear-gradient(180deg,var(--gold1),var(--gold2) 60%,var(--gold3))}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#050403;min-height:100%;font-family:'Roboto Condensed',Arial,sans-serif;color:var(--text)}
+body{display:flex;justify-content:center}
+.wrap{width:100%;max-width:560px;min-height:100vh;background:radial-gradient(120% 30% at 50% 0,#2b2210 0,var(--bg) 60%),var(--bg);padding:0 14px 90px}
+h1,h2{font-family:Oswald,Arial;font-weight:600}
+.gold{background:var(--gg);-webkit-background-clip:text;background-clip:text;color:transparent}
+button{font-family:inherit;border:0;cursor:pointer}
+input,select{width:100%;padding:11px 12px;border-radius:11px;border:1px solid var(--line);background:#150f07;color:var(--text);font:16px 'Roboto Condensed',Arial;outline:none}
+input:focus,select:focus{border-color:var(--gold2)}
+label{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px}
+.btn{padding:12px 18px;border-radius:12px;background:var(--gg);color:var(--ink);font:700 16px Oswald;letter-spacing:.5px;box-shadow:0 3px 0 var(--gold3)}
+.btn.ghost{background:#241d10;color:var(--gold1);border:1px solid var(--line);box-shadow:none}
+.btn.red{background:#3a1a15;color:#ff9a8d;border:1px solid #6b2a22;box-shadow:none}
+.btn.sm{padding:8px 12px;font-size:14px}
+.card{margin-top:16px;padding:16px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 20px #0008}
+.card h2{font-size:19px;margin-bottom:2px}
+.card .hint{font-size:13px;color:var(--muted)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:66px;border-bottom:1px solid var(--line)}
+.bar h1{font-size:24px;letter-spacing:.5px}
+.err{color:var(--red);font-size:14px;min-height:20px;margin-top:10px}
+#login{min-height:100vh;display:flex;align-items:center}
+#login .card{width:100%;padding:24px 20px}
+#login h1{font-size:30px;text-align:center}
+#login p.s{text-align:center;color:var(--muted);font-size:14px;margin:4px 0 8px}
+#panel{display:none}
+.game{margin-top:12px;padding:12px;border-radius:14px;background:#17120a;border:1px solid var(--line)}
+.game .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.game .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.game .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:2px}
+.game .top b{font:600 16px Oswald;color:var(--gold1)}
+.save{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:560px;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,#241d10,#120e07);border-top:1px solid var(--gold2);display:flex;gap:10px;z-index:5}
+.save .btn{flex:1}
+.toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,16px);background:#0c0a06;border:1px solid var(--gold);padding:10px 18px;border-radius:12px;opacity:0;transition:.25s;pointer-events:none;z-index:9}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+textarea{width:100%;height:110px;padding:10px;border-radius:11px;border:1px solid var(--line);background:#150f07;color:var(--text);font:13px monospace;margin-top:8px}
+.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
 </style>
 </head>
 <body>
+<div class="wrap">
 
-<section id="loginView">
-<form class="login-card" onsubmit="return doLogin(event)">
-<div class="crown">♛</div>
-<div class="brand">GAMEZONE</div>
-<div class="sub">PREMIUM ADMIN CONTROL</div>
-<label>Admin username</label>
-<input id="username" autocomplete="username" placeholder="Enter username" required>
-<label>Password</label>
-<input id="password" type="password" autocomplete="current-password" placeholder="Enter password" required>
-<button class="gold" type="submit">SECURE ADMIN LOGIN</button>
-<div id="loginError" class="error"></div>
-<div class="hint">AUTHORIZED ADMIN ACCESS ONLY</div>
-</form>
-</section>
-
-<main id="app">
-<header class="top">
-<div><div class="brand">♛ GAMEZONE</div><small>Premium Admin Dashboard</small></div>
-<button class="ghost" onclick="logout()">Logout</button>
-</header>
-
-<div class="layout">
-<aside class="side">
-<button class="nav active" onclick="showPage('overview',this)">◈ Overview</button>
-<button class="nav" onclick="showPage('players',this)">♙ Customers</button>
-<button class="nav" onclick="showPage('requests',this)">⇄ Deposit / Withdraw</button>
-<button class="nav" onclick="showPage('bonuses',this)">✦ Bonuses</button>
-<button class="nav" onclick="showPage('games',this)">🎮 Games & Website</button>
-<button class="nav" onclick="showPage('notices',this)">▤ Notice / Alerts</button>
-<button class="nav" onclick="showPage('rewards',this)">🎁 Gift / Lucky Spin</button>
-<button class="nav" onclick="showPage('payments',this)">▣ UPI / QR</button>
-<button class="nav" onclick="showPage('support',this)">✉ Support Inbox</button>
-<button class="nav" onclick="showPage('backup',this)">♧ Backup</button>
-</aside>
-
-<section class="content">
-
-<div id="overview" class="page active">
-<div class="pagehead"><h1>Dashboard Overview</h1><span class="pill">ADMIN ACTIVE</span></div>
-<div class="stats">
-<div class="stat"><span>Total customers</span><b id="totalCustomers">0</b></div>
-<div class="stat"><span>Pending requests</span><b id="pendingCount">0</b></div>
-<div class="stat"><span>Approved deposits</span><b id="depositTotal">0</b></div>
-<div class="stat"><span>Approved withdrawals</span><b id="withdrawTotal">0</b></div>
-</div>
-<div class="card">
-<h2>Quick actions</h2>
-<div class="actions">
-<button class="gold" onclick="showPage('requests')">Review payments</button>
-<button class="ghost" onclick="showPage('players')">Customer list</button>
-<button class="ghost" onclick="showPage('notices')">Publish notice</button>
-</div>
-</div>
-<p class="muted">Standalone browser storage. Data is not shared between different devices.</p>
+<!-- LOGIN -->
+<div id="login">
+  <div class="card">
+    <h1 class="gold">Admin Login</h1>
+    <p class="s">GameZone control panel</p>
+    <label for="u">Username</label>
+    <input id="u" autocomplete="username" autocapitalize="off" spellcheck="false">
+    <label for="p">Password</label>
+    <input id="p" type="password" autocomplete="current-password">
+    <div class="err" id="err"></div>
+    <button class="btn" id="loginBtn" style="width:100%;margin-top:6px">LOGIN</button>
+  </div>
 </div>
 
-<div id="players" class="page">
-<div class="pagehead"><h1>All Customers</h1><button class="ghost" onclick="render()">Refresh</button></div>
-<div class="card">
-<h2>Add customer</h2>
-<div class="grid2">
-<div class="field"><label>Customer name</label><input id="newName" placeholder="Name"></div>
-<div class="field"><label>Mobile number</label><input id="newPhone" inputmode="numeric" placeholder="10-digit mobile"></div>
-</div>
-<button class="gold" onclick="addCustomer()">Create customer + UID</button>
-</div>
-<div class="field"><input id="playerSearch" placeholder="Search by UID, name or mobile" oninput="renderPlayers()"></div>
-<div id="playersTable" class="tablewrap"></div>
-</div>
+<!-- PANEL -->
+<div id="panel">
+  <div class="bar"><h1 class="gold">Admin Panel</h1>
+    <div style="display:flex;gap:8px"><a href="home.html" class="btn ghost sm" style="text-decoration:none">View site</a><button class="btn red sm" id="logout">Logout</button></div>
+  </div>
 
-<div id="requests" class="page">
-<div class="pagehead"><h1>Deposit / Withdrawal Requests</h1></div>
-<div class="field">
-<select id="requestFilter" onchange="renderRequests()">
-<option value="All">All requests</option>
-<option>Pending</option><option>Approved</option><option>Rejected</option>
-</select>
-</div>
-<div id="requestsTable" class="tablewrap"></div>
-</div>
+  <div class="card">
+    <h2>General</h2><div class="hint">Text shown on the home page.</div>
+    <label>Website name</label><input id="siteName" placeholder="GameZone">
+    <label>Welcome message</label><input id="welcome" placeholder="Welcome back, Player">
+    <label>Notice text</label><input id="notice" placeholder="Free-to-play arcade. Coins are virtual and have no cash value.">
+  </div>
 
-<div id="bonuses" class="page">
-<div class="pagehead"><h1>Player Bonus Control</h1></div>
-<div class="card">
-<div class="field"><label>Player UID (blank = all customers)</label><input id="bonusUid" placeholder="6-digit UID"></div>
-<div class="grid2">
-<div class="field"><label>Bonus points</label><input id="bonusAmount" type="number" min="1" placeholder="100"></div>
-<div class="field"><label>Bonus reason</label><input id="bonusReason" placeholder="Welcome bonus"></div>
-</div>
-<button class="gold" onclick="giveBonus()">Give bonus</button>
-<p class="muted">Bonus points are virtual demo points, not cash.</p>
-</div>
-</div>
+  <div class="card">
+    <h2>Banners</h2><div class="hint">Image path or link for each banner (leave empty for default).</div>
+    <label>Banner 1</label><input id="b0" placeholder="./images/banner1.jpg">
+    <label>Banner 2</label><input id="b1" placeholder="./images/banner2.jpg">
+    <label>Banner 3</label><input id="b2" placeholder="./images/banner3.jpg">
+  </div>
 
-<div id="games" class="page">
-<div class="pagehead"><h1>Games & Website Settings</h1></div>
+  <div class="card">
+    <h2>Games</h2>
+    <div class="hint">Name, category, emoji, rating and tag. Image is optional (default: images/games/&lt;name&gt;.png). A new game needs its own page file named &lt;game-name&gt;.html.</div>
+    <div id="games"></div>
+    <div class="row"><button class="btn ghost" id="addGame">+ Add game</button><button class="btn ghost" id="resetGames">Reset games</button></div>
+  </div>
 
-<div class="card">
-<h2>Website Settings</h2>
-<div class="field"><label>Website Name</label><input id="siteName" placeholder="GAMEZONE"></div>
-<div class="field"><label>Welcome Message</label><input id="welcome" placeholder="Welcome back, Player"></div>
-<button class="gold" onclick="saveWebsiteSettings()">SAVE SETTINGS</button>
-</div>
+  <div class="card">
+    <h2>Coins (this browser)</h2><div class="hint">Set the coin balance saved on this device.</div>
+    <label>Coin balance</label><input id="coinsInput" type="number" min="0" inputmode="numeric">
+    <div class="row"><button class="btn ghost" id="setCoins">Update coins</button></div>
+  </div>
 
-<div class="card">
-<h2>Banner Settings</h2>
-<label>Banner 1 Title</label><input id="banner1">
-<label>Banner 1 Description</label><input id="bannerText1">
-<label>Banner 2 Title</label><input id="banner2">
-<label>Banner 2 Description</label><input id="bannerText2">
-<label>Banner 3 Title</label><input id="banner3">
-<label>Banner 3 Description</label><input id="bannerText3">
-<button class="gold" onclick="saveBannerSettings()">SAVE BANNERS</button>
-</div>
+  <div class="card">
+    <h2>Backup</h2><div class="hint">Settings are saved in this browser only. Export them to use on another device.</div>
+    <div class="row"><button class="btn ghost" id="exportBtn">Export</button><button class="btn ghost" id="importBtn">Import</button><button class="btn red" id="resetAll">Reset all</button></div>
+    <textarea id="json" placeholder="Settings JSON appears here. Paste JSON and press Import."></textarea>
+  </div>
 
-<div class="card">
-<h2>Change Game Logo</h2>
-<div class="field"><label>Logo image URL</label><input id="logoUrl" placeholder="https://example.com/logo.png"></div>
-<div class="field"><label>Or upload logo image</label><input id="logoFile" type="file" accept="image/*" onchange="previewLogo(event)"></div>
-<img id="logoPreview" class="logo-preview hide" alt="Logo preview">
-<button class="gold" onclick="saveLogo()">Save logo</button>
-</div>
-
-<div class="card">
-<h2>Manage Game List</h2>
-<div class="grid2">
-<div class="field"><label>Game name</label><input id="gameName" placeholder="New game"></div>
-<div class="field"><label>Game icon / emoji</label><input id="gameIcon" placeholder="🎮"></div>
-</div>
-<div class="field">
-<label>Category</label>
-<select id="gameCategory">
-<option value="puzzle">Puzzle</option>
-<option value="racing">Racing</option>
-<option value="action">Action</option>
-<option value="trivia">Trivia</option>
-<option value="board">Board</option>
-</select>
-</div>
-<div class="field"><label>Rating</label><input id="gameRating" type="number" min="0" max="5" step=".1" value="4.5"></div>
-<button class="gold" onclick="addGame()">ADD GAME</button>
-<div id="gamesList"></div>
+  <div class="save"><button class="btn" id="saveBtn">SAVE CHANGES</button></div>
 </div>
 </div>
-
-<div id="notices" class="page">
-<div class="pagehead"><h1>Notice Board & Notifications</h1></div>
-<div class="card">
-<h2>Publish Global Notice</h2>
-<textarea id="noticeText" rows="4" placeholder="Write announcement for customers..."></textarea>
-<button class="gold" onclick="publishNotice()">Publish notice</button>
-<div id="currentNotice" class="notice" style="margin-top:12px">No notice published.</div>
-</div>
-<div class="card">
-<h2>Send Customer Alert</h2>
-<div class="field"><label>Target UID (blank = all customers)</label><input id="alertUid" placeholder="6-digit UID"></div>
-<div class="field"><label>Notification message</label><textarea id="alertText" rows="3"></textarea></div>
-<button class="gold" onclick="sendAlert()">Send notification</button>
-<div id="alertsList"></div>
-</div>
-<div class="card">
-<h2>Notifications Management</h2>
-<label>Notification Title</label><input id="notificationTitle" placeholder="Notification title">
-<label>Notification Message</label><textarea id="notificationMessage"></textarea>
-<button class="gold" onclick="addNotification()">ADD NOTIFICATION</button>
-<div id="notificationList"></div>
-</div>
-</div>
-
-<div id="rewards" class="page">
-<div class="pagehead"><h1>Gift & Lucky Spin</h1></div>
-<div class="card">
-<h2>Daily Gift Settings</h2>
-<label>Daily Gift Virtual Coins</label>
-<input id="giftCoins" type="number" min="0">
-<button class="gold" onclick="saveGiftSettings()">SAVE GIFT</button>
-</div>
-<div class="card">
-<h2>Lucky Spin Rewards</h2>
-<label>Prize values (comma separated)</label>
-<input id="spinPrizes" placeholder="10,20,30,50,100">
-<button class="gold" onclick="saveSpinSettings()">SAVE PRIZES</button>
-</div>
-</div>
-
-<div id="payments" class="page">
-<div class="pagehead"><h1>UPI / QR Settings</h1></div>
-<div class="card">
-<div class="field"><label>UPI ID</label><input id="upi" placeholder="merchant@upi"></div>
-<div class="field"><label>QR image URL</label><input id="qrUrl" placeholder="https://.../qr.png"></div>
-<button class="gold" onclick="savePayments()">Save payment settings</button>
-<p class="muted">These settings only save payment display details. Payments are not automatically verified.</p>
-</div>
-</div>
-
-<div id="support" class="page">
-<div class="pagehead"><h1>Support Inbox</h1></div>
-<div id="supportList"></div>
-</div>
-
-<div id="backup" class="page">
-<div class="pagehead"><h1>Backup Settings</h1></div>
-<div class="card">
-<h2>Download Backup</h2>
-<p class="muted">Save a JSON backup of your dashboard settings and demo data.</p>
-<button class="gold" onclick="exportData()">DOWNLOAD BACKUP</button>
-</div>
-<div class="card">
-<h2>Restore Backup</h2>
-<p class="muted">Choose a previously downloaded GAMEZONE backup.</p>
-<input type="file" id="backupFile" accept=".json">
-<button class="gold" onclick="importData()">RESTORE BACKUP</button>
-</div>
-</div>
-
-</section>
-</div>
-</main>
+<div class="toast" id="toast"></div>
 
 <script>
-const ADMIN_USER='Tangsrang';
-const ADMIN_PASS='Tang2008';
-const KEY='gz_premium_admin_only_v1';
-const OLD_KEY='gz_admin_settings';
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var KEY = "gz_admin_settings", AUTH = "gz_admin_auth";
+  var CRED = 4056090369471956; // hash of the username + password (not stored as plain text)
+  var CATS = ["Evolution", "racing", "action", "trivia", "board"];
 
-const defaults={
- customers:[],
- requests:[],
- games:[
- {name:'Block Blast',icon:'🧱',category:'puzzle',rating:4.8},
- {name:'Turbo Rush',icon:'🏎️',category:'racing',rating:4.5},
- {name:'Quiz Blitz',icon:'🧠',category:'trivia',rating:4.6}
- ],
- notice:'',
- alerts:[],
- notifications:[],
- support:[],
- upi:'',
- qr:'',
- logo:'',
- logoData:'',
- siteName:'GAMEZONE',
- welcome:'Welcome back, Player',
- banners:[
- ['Weekend Cup','Play, climb and win coins'],
- ['New Puzzles','Fresh levels every day'],
- ['Turbo Racing','Beat your best lap']
- ],
- gift:50,
- prizes:[10,20,30,50,10,20,30,100]
-};
-
-function loadDatabase(){
- let saved={};
- try{
-  saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};
- }catch(e){}
- if(!localStorage.getItem(KEY)){
-  try{
-   const old=JSON.parse(localStorage.getItem(OLD_KEY)||'null');
-   if(old){
-    saved.siteName=old.siteName;
-    saved.welcome=old.welcome;
-    saved.banners=old.banners;
-    saved.notice=old.notice;
-    saved.gift=old.gift;
-    saved.prizes=old.prizes;
-    saved.notifications=old.notifications;
-    if(old.games)saved.games=old.games.map(g=>({
-     name:g.n,icon:g.i,category:g.c,rating:g.r
-    }));
-   }
-  }catch(e){}
- }
- let result={...defaults,...saved};
- result.customers=Array.isArray(result.customers)?result.customers:[];
- result.requests=Array.isArray(result.requests)?result.requests:[];
- result.games=Array.isArray(result.games)?result.games:[];
- result.alerts=Array.isArray(result.alerts)?result.alerts:[];
- result.notifications=Array.isArray(result.notifications)?result.notifications:[];
- result.support=Array.isArray(result.support)?result.support:[];
- return result;
-}
-
-let db=loadDatabase();
-
-function save(){
- try{
-  localStorage.setItem(KEY,JSON.stringify(db));
-  render();
- }catch(e){
-  alert('Storage full. Try removing large uploaded images or exporting your backup.');
- }
-}
-
-function esc(v){
- return String(v??'').replace(/[&<>"']/g,c=>({
- '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
- }[c]));
-}
-
-function doLogin(e){
- e.preventDefault();
- if(document.getElementById('username').value===ADMIN_USER&&
- document.getElementById('password').value===ADMIN_PASS){
-  sessionStorage.setItem('gz_admin_session','yes');
-  document.getElementById('loginView').style.display='none';
-  document.getElementById('app').style.display='block';
-  render();
- }else{
-  document.getElementById('loginError').textContent='Incorrect username or password.';
- }
- return false;
-}
-
-function logout(){
- sessionStorage.removeItem('gz_admin_session');
- document.getElementById('app').style.display='none';
- document.getElementById('loginView').style.display='grid';
- document.getElementById('password').value='';
-}
-
-function showPage(id,btn){
- document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.querySelectorAll('.nav').forEach(x=>x.classList.remove('active'));
- if(btn)btn.classList.add('active');
- else{
-  const nav=[...document.querySelectorAll('.nav')].find(x=>x.getAttribute('onclick')?.includes("'"+id+"'"));
-  if(nav)nav.classList.add('active');
- }
-}
-
-function uid(){
- let n;
- do{
-  n=String(Math.floor(100000+Math.random()*900000));
- }while(db.customers.some(c=>c.uid===n));
- return n;
-}
-
-function addCustomer(){
- let name=document.getElementById('newName').value.trim();
- let phone=document.getElementById('newPhone').value.trim();
- if(!name||!/^\d{10}$/.test(phone)){
-  alert('Enter name and 10-digit mobile number.');
-  return;
- }
- if(db.customers.some(c=>c.phone===phone)){
-  alert('Mobile already exists.');
-  return;
- }
- db.customers.push({uid:uid(),name,phone,balance:0});
- document.getElementById('newName').value='';
- document.getElementById('newPhone').value='';
- save();
-}
-
-function renderPlayers(){
- let q=(document.getElementById('playerSearch')?.value||'').toLowerCase();
- let rows=db.customers.filter(c=>(c.uid+c.name+c.phone).toLowerCase().includes(q));
- document.getElementById('playersTable').innerHTML=rows.length?
- '<table><tr><th>UID</th><th>Name</th><th>Mobile</th><th>Wallet points</th><th>Action</th></tr>'+
- rows.map(c=>`<tr><td>${esc(c.uid)}</td><td>${esc(c.name)}</td><td>${esc(c.phone)}</td><td>${Number(c.balance)||0}</td><td><button class="ghost" onclick="editBalance('${esc(c.uid)}')">Edit wallet</button></td></tr>`).join('')+
- '</table>':'<div class="empty">No customers yet.</div>';
-}
-
-function editBalance(id){
- let c=db.customers.find(x=>x.uid===id);
- if(!c)return;
- let v=prompt('Enter new wallet points for '+c.name,c.balance);
- if(v===null)return;
- if(!Number.isFinite(Number(v))||Number(v)<0){
-  alert('Invalid balance');
-  return;
- }
- c.balance=Number(v);
- save();
-}
-
-function renderRequests(){
- let f=document.getElementById('requestFilter')?.value||'All';
- let rows=db.requests.filter(r=>f==='All'||r.status===f);
- document.getElementById('requestsTable').innerHTML=rows.length?
- '<table><tr><th>Type</th><th>UID</th><th>Amount</th><th>Reference / UPI</th><th>Status</th><th>Action</th></tr>'+
- rows.map(r=>`<tr><td>${esc(r.type)}</td><td>${esc(r.uid)}</td><td>${Number(r.amount)||0}</td><td>${esc(r.reference||r.upi||'—')}</td><td><span class="pill ${String(r.status).toLowerCase()}">${esc(r.status)}</span></td><td>${r.status==='Pending'?`<div class="actions"><button class="success" onclick="decide('${esc(r.id)}','Approved')">Approve</button><button class="danger" onclick="decide('${esc(r.id)}','Rejected')">Reject</button></div>`:'—'}</td></tr>`).join('')+
- '</table>':'<div class="empty">No requests available. Player requests require a connected shared backend.</div>';
-}
-
-function decide(id,status){
- let r=db.requests.find(x=>String(x.id)===String(id));
- if(!r||r.status!=='Pending')return;
- let c=db.customers.find(x=>x.uid===r.uid);
- let amount=Number(r.amount);
- if(!Number.isFinite(amount)||amount<0){
-  alert('Invalid request amount.');
-  return;
- }
- if(status==='Approved'&&c){
-  if(r.type==='Deposit')c.balance=(Number(c.balance)||0)+amount;
-  else if(r.type==='Withdraw'){
-   if((Number(c.balance)||0)<amount){
-    alert('Insufficient wallet points. Request not approved.');
-    return;
-   }
-   c.balance-=amount;
+  function hash(str, seed) {
+    seed = seed || 0;
+    var h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
+    for (var i = 0, ch; i < str.length; i++) {
+      ch = str.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return 4294967296 * (2097151 & h2) + (h1 >>> 0);
   }
- }
- r.status=status;
- save();
-}
 
-function giveBonus(){
- let amount=Number(document.getElementById('bonusAmount').value);
- let target=document.getElementById('bonusUid').value.trim();
- let reason=document.getElementById('bonusReason').value.trim()||'Admin bonus';
- if(!Number.isFinite(amount)||amount<=0){
-  alert('Enter a valid bonus.');
-  return;
- }
- let list=target?db.customers.filter(c=>c.uid===target):db.customers;
- if(!list.length){
-  alert('No matching customers.');
-  return;
- }
- list.forEach(c=>{
-  c.balance=(Number(c.balance)||0)+amount;
-  db.alerts.unshift({uid:c.uid,text:`Bonus +${amount}: ${reason}`,date:new Date().toLocaleString()});
- });
- save();
- alert('Bonus added to '+list.length+' customer(s).');
-}
-
-function previewLogo(e){
- let f=e.target.files[0];
- if(!f)return;
- if(f.size>1500000){
-  alert('Please choose an image smaller than 1.5 MB.');
-  e.target.value='';
-  return;
- }
- let reader=new FileReader();
- reader.onload=()=>{
-  db.logoData=reader.result;
-  let im=document.getElementById('logoPreview');
-  im.src=reader.result;
-  im.classList.remove('hide');
- };
- reader.readAsDataURL(f);
-}
-
-function saveLogo(){
- db.logo=document.getElementById('logoUrl').value.trim();
- save();
- alert('Logo setting saved.');
-}
-
-function addGame(){
- let name=document.getElementById('gameName').value.trim();
- let icon=document.getElementById('gameIcon').value.trim()||'🎮';
- let category=document.getElementById('gameCategory').value;
- let rating=Math.min(5,Math.max(0,Number(document.getElementById('gameRating').value)||0));
- if(!name){
-  alert('Enter game name.');
-  return;
- }
- db.games.push({name,icon,category,rating});
- document.getElementById('gameName').value='';
- document.getElementById('gameIcon').value='';
- save();
-}
-
-function editGame(i){
- let g=db.games[i];
- if(!g)return;
- let name=prompt('Game name:',g.name);
- if(name===null)return;
- let icon=prompt('Game icon:',g.icon);
- if(icon===null)return;
- let category=prompt('Category:',g.category||'puzzle');
- if(category===null)return;
- let rating=prompt('Rating (0-5):',g.rating??4.5);
- if(rating===null)return;
- g.name=name.trim()||g.name;
- g.icon=icon.trim()||g.icon;
- g.category=category.trim()||'puzzle';
- g.rating=Math.min(5,Math.max(0,Number(rating)||0));
- save();
-}
-
-function removeGame(i){
- if(confirm('Delete this game?')){
-  db.games.splice(i,1);
-  save();
- }
-}
-
-function renderGames(){
- document.getElementById('gamesList').innerHTML=db.games.map((g,i)=>
- `<div class="item"><div><b>${esc(g.icon||'🎮')} ${esc(g.name||g.n||'Game')}</b><small>${esc(g.category||g.c||'Game')} · ★ ${Number(g.rating??g.r??0)}</small></div><div class="actions"><button class="ghost" onclick="editGame(${i})">EDIT</button><button class="danger" onclick="removeGame(${i})">DELETE</button></div></div>`
- ).join('')||'<div class="empty">No games.</div>';
-}
-
-function publishNotice(){
- db.notice=document.getElementById('noticeText').value.trim();
- save();
- alert('Notice saved.');
-}
-
-function sendAlert(){
- let target=document.getElementById('alertUid').value.trim();
- let message=document.getElementById('alertText').value.trim();
- if(!message){
-  alert('Write a notification.');
-  return;
- }
- if(target&&!db.customers.some(c=>c.uid===target)){
-  alert('UID not found.');
-  return;
- }
- db.alerts.unshift({uid:target||'ALL',text:message,date:new Date().toLocaleString()});
- document.getElementById('alertText').value='';
- save();
-}
-
-function addNotification(){
- let title=document.getElementById('notificationTitle').value.trim();
- let message=document.getElementById('notificationMessage').value.trim();
- if(!title||!message){
-  alert('Enter title and message.');
-  return;
- }
- db.notifications.unshift({title,message,date:new Date().toLocaleString()});
- document.getElementById('notificationTitle').value='';
- document.getElementById('notificationMessage').value='';
- save();
-}
-
-function deleteNotification(i){
- db.notifications.splice(i,1);
- save();
-}
-
-function saveWebsiteSettings(){
- db.siteName=document.getElementById('siteName').value.trim()||'GAMEZONE';
- db.welcome=document.getElementById('welcome').value.trim();
- save();
- alert('Website settings saved!');
-}
-
-function saveBannerSettings(){
- db.banners=[
- [banner1.value,bannerText1.value],
- [banner2.value,bannerText2.value],
- [banner3.value,bannerText3.value]
- ];
- save();
- alert('Banners saved!');
-}
-
-function saveGiftSettings(){
- db.gift=Math.max(0,Number(document.getElementById('giftCoins').value)||0);
- save();
- alert('Daily gift saved!');
-}
-
-function saveSpinSettings(){
- let values=document.getElementById('spinPrizes').value.split(',').map(x=>Number(x.trim()));
- if(!values.length||values.some(x=>!Number.isFinite(x)||x<0)){
-  alert('Enter valid prize values.');
-  return;
- }
- db.prizes=values;
- save();
- alert('Spin prizes saved!');
-}
-
-function savePayments(){
- db.upi=document.getElementById('upi').value.trim();
- db.qr=document.getElementById('qrUrl').value.trim();
- save();
- alert('UPI / QR settings saved.');
-}
-
-function replySupport(i){
- db.support[i].reply=document.getElementById('reply'+i).value;
- save();
- alert('Reply saved locally.');
-}
-
-function render(){
- document.getElementById('totalCustomers').textContent=db.customers.length;
- document.getElementById('pendingCount').textContent=db.requests.filter(r=>r.status==='Pending').length;
- document.getElementById('depositTotal').textContent=db.requests.filter(r=>r.type==='Deposit'&&r.status==='Approved').reduce((s,r)=>s+(Number(r.amount)||0),0);
- document.getElementById('withdrawTotal').textContent=db.requests.filter(r=>r.type==='Withdraw'&&r.status==='Approved').reduce((s,r)=>s+(Number(r.amount)||0),0);
-
- renderPlayers();
- renderRequests();
- renderGames();
-
- document.getElementById('currentNotice').textContent=db.notice||'No notice published.';
- document.getElementById('noticeText').value=db.notice||'';
- document.getElementById('upi').value=db.upi||'';
- document.getElementById('qrUrl').value=db.qr||'';
- document.getElementById('logoUrl').value=db.logo||'';
-
- document.getElementById('siteName').value=db.siteName||'GAMEZONE';
- document.getElementById('welcome').value=db.welcome||'';
- document.getElementById('giftCoins').value=db.gift??50;
- document.getElementById('spinPrizes').value=(db.prizes||[]).join(',');
-
- (db.banners||[]).forEach((b,i)=>{
-  document.getElementById('banner'+(i+1)).value=b[0]||'';
-  document.getElementById('bannerText'+(i+1)).value=b[1]||'';
- });
-
- document.getElementById('alertsList').innerHTML=db.alerts.slice(0,12).map(a=>
- `<div class="card"><b>${esc(a.uid)}</b> · ${esc(a.date)}<p>${esc(a.text)}</p></div>`
- ).join('')||'<div class="empty">No alerts yet.</div>';
-
- document.getElementById('notificationList').innerHTML=db.notifications.map((n,i)=>
- `<div class="item"><div><b>${esc(n.title)}</b><small>${esc(n.message)}<br>${esc(n.date)}</small></div><button class="danger" onclick="deleteNotification(${i})">DELETE</button></div>`
- ).join('')||'<div class="empty">No notifications.</div>';
-
- document.getElementById('supportList').innerHTML=db.support.length?
- db.support.map((m,i)=>`<div class="card"><b>${esc(m.name||m.uid||'Customer')}</b><p>${esc(m.text)}</p><label>Admin reply</label><textarea id="reply${i}" rows="2">${esc(m.reply||'')}</textarea><button class="gold" onclick="replySupport(${i})">Save reply</button></div>`).join(''):
- '<div class="empty">No support messages connected.</div>';
-
- let im=document.getElementById('logoPreview');
- if(db.logoData){
-  im.src=db.logoData;
-  im.classList.remove('hide');
- }
-}
-
-function exportData(){
- let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});
- let a=document.createElement('a');
- let url=URL.createObjectURL(blob);
- a.href=url;
- a.download='gamezone-backup.json';
- a.click();
- setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-
-function importData(){
- let file=document.getElementById('backupFile').files[0];
- if(!file){
-  alert('Choose a backup JSON file first.');
-  return;
- }
- let reader=new FileReader();
- reader.onload=()=>{
-  try{
-   let imported=JSON.parse(reader.result);
-   if(!imported||!Array.isArray(imported.games)||!Array.isArray(imported.customers)){
-    throw Error('Invalid backup');
-   }
-   if(!confirm('Restore this backup? Current dashboard data will be replaced.'))return;
-   db={...defaults,...imported};
-   save();
-   alert('Backup restored!');
-  }catch(e){
-   alert('Invalid backup file.');
+  function toast(m) {
+    var t = $("toast"); t.textContent = m; t.classList.add("show");
+    clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.remove("show"); }, 2000);
   }
- };
- reader.readAsText(file);
-}
 
-if(sessionStorage.getItem('gz_admin_session')==='yes'){
- document.getElementById('loginView').style.display='none';
- document.getElementById('app').style.display='block';
- render();
-}
+  // ---------- LOGIN ----------
+  function showPanel() { $("login").style.display = "none"; $("panel").style.display = "block"; load(); }
+  function showLogin() { $("panel").style.display = "none"; $("login").style.display = "flex"; }
+
+  var fails = Number(sessionStorage.getItem("gz_fails") || 0);
+  var lockUntil = Number(sessionStorage.getItem("gz_lock") || 0);
+
+  function login() {
+    var now = Date.now();
+    if (now < lockUntil) { $("err").textContent = "Too many attempts. Wait " + Math.ceil((lockUntil - now) / 1000) + "s."; return; }
+    var u = $("u").value.trim(), p = $("p").value;
+    if (hash("gz|" + u + "|" + p) === CRED) {
+      sessionStorage.setItem(AUTH, "1");
+      sessionStorage.removeItem("gz_fails");
+      $("err").textContent = ""; $("p").value = "";
+      showPanel();
+    } else {
+      fails++;
+      sessionStorage.setItem("gz_fails", fails);
+      if (fails >= 5) {
+        lockUntil = now + 30000; fails = 0;
+        sessionStorage.setItem("gz_lock", lockUntil); sessionStorage.removeItem("gz_fails");
+        $("err").textContent = "Too many attempts. Locked for 30 seconds.";
+      } else $("err").textContent = "Wrong username or password.";
+    }
+  }
+  $("loginBtn").onclick = login;
+  $("p").addEventListener("keydown", function (e) { if (e.key === "Enter") login(); });
+  $("u").addEventListener("keydown", function (e) { if (e.key === "Enter") $("p").focus(); });
+  $("logout").onclick = function () { sessionStorage.removeItem(AUTH); showLogin(); };
+
+  // ---------- DATA ----------
+  var DEFAULT_GAMES = [
+    {n:"Ice Fishing",c:"Evolution",i:"🎣",r:"4.8",t:""},{n:"Word Quest",c:"Evolution",i:"🔤",r:"4.6",t:""},
+    {n:"Gem Match",c:"Evolution",i:"💎",r:"4.7",t:""},{n:"Turbo Rush",c:"racing",i:"🏎️",r:"4.5",t:"NEW"},
+    {n:"Moto Dash",c:"racing",i:"🏍️",r:"4.4",t:""},{n:"Kart Wars",c:"racing",i:"🏁",r:"4.3",t:""},
+    {n:"Sky Shooter",c:"action",i:"🚀",r:"4.6",t:""},{n:"Ninja Run",c:"action",i:"🥷",r:"4.5",t:""},
+    {n:"Tank Duel",c:"action",i:"🛡️",r:"4.2",t:""},{n:"Quiz Blitz",c:"trivia",i:"🧠",r:"4.7",t:""},
+    {n:"Cricket Quiz",c:"trivia",i:"🏏",r:"4.6",t:""},{n:"Flag Master",c:"trivia",i:"🚩",r:"4.1",t:""},
+    {n:"Ludo Club",c:"board",i:"🎲",r:"4.5",t:""},{n:"Chess Mini",c:"board",i:"♟️",r:"4.4",t:""},
+    {n:"Carrom Pro",c:"board",i:"⚪",r:"4.3",t:""}
+  ];
+  var games = [];
+
+  function read() { try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; } }
+
+  function load() {
+    var d = read();
+    $("siteName").value = d.siteName || "";
+    $("welcome").value = d.welcome || "";
+    $("notice").value = d.notice || "";
+    var b = Array.isArray(d.bannerImgs) ? d.bannerImgs : [];
+    for (var k = 0; k < 3; k++) $("b" + k).value = b[k] || "";
+    games = (Array.isArray(d.games) && d.games.length ? d.games : DEFAULT_GAMES).map(function (g) { return Object.assign({}, g); });
+    renderGames();
+    var c = Number(localStorage.getItem("gz_coins"));
+    $("coinsInput").value = isFinite(c) && c >= 0 ? c : 250;
+  }
+
+  // ---------- GAMES EDITOR ----------
+  function field(label, el) { var w = document.createElement("div"); var l = document.createElement("label"); l.textContent = label; w.append(l, el); return w; }
+  function inp(val, ph, type) { var i = document.createElement("input"); i.value = val || ""; if (ph) i.placeholder = ph; if (type) i.type = type; return i; }
+
+  function renderGames() {
+    var box = $("games"); box.innerHTML = "";
+    games.forEach(function (g, idx) {
+      var card = document.createElement("div"); card.className = "game";
+      var top = document.createElement("div"); top.className = "top";
+      var t = document.createElement("b"); t.textContent = (idx + 1) + ". " + (g.n || "New game");
+      var del = document.createElement("button"); del.className = "btn red sm"; del.textContent = "Delete";
+      del.onclick = function () { games.splice(idx, 1); renderGames(); };
+      top.append(t, del);
+
+      var name = inp(g.n, "Game name"); name.oninput = function () { g.n = name.value; t.textContent = (idx + 1) + ". " + (g.n || "New game"); };
+      var cat = document.createElement("select");
+      CATS.concat(CATS.indexOf(g.c) < 0 && g.c ? [g.c] : []).forEach(function (c) { var o = document.createElement("option"); o.value = o.textContent = c; if (c === g.c) o.selected = true; cat.appendChild(o); });
+      cat.onchange = function () { g.c = cat.value; };
+      var emo = inp(g.i, "🎮"); emo.oninput = function () { g.i = emo.value; };
+      var rate = inp(g.r, "4.5"); rate.oninput = function () { g.r = rate.value; };
+      var tag = inp(g.t, "NEW / HOT"); tag.oninput = function () { g.t = tag.value; };
+      var img = inp(g.img, "./images/games/name.png"); img.oninput = function () { g.img = img.value; };
+
+      var g2 = document.createElement("div"); g2.className = "g2"; g2.append(field("Name", name), field("Category", cat));
+      var g3 = document.createElement("div"); g3.className = "g3"; g3.append(field("Emoji", emo), field("Rating", rate), field("Tag", tag));
+      card.append(top, g2, g3, field("Logo image (optional)", img));
+      box.appendChild(card);
+    });
+  }
+
+  $("addGame").onclick = function () { games.push({ n: "", c: "action", i: "🎮", r: "4.5", t: "NEW" }); renderGames(); window.scrollTo(0, document.body.scrollHeight - 700); };
+  $("resetGames").onclick = function () { if (confirm("Reset the games list to default?")) { games = DEFAULT_GAMES.map(function (g) { return Object.assign({}, g); }); renderGames(); } };
+
+  // ---------- SAVE ----------
+  function collect() {
+    var o = {};
+    var v;
+    if ((v = $("siteName").value.trim())) o.siteName = v;
+    if ((v = $("welcome").value.trim())) o.welcome = v;
+    if ((v = $("notice").value.trim())) o.notice = v;
+    var b = [$("b0").value.trim(), $("b1").value.trim(), $("b2").value.trim()];
+    if (b.some(Boolean)) o.bannerImgs = b;
+    var clean = games.filter(function (g) { return g.n && g.n.trim(); }).map(function (g) {
+      var x = { n: g.n.trim(), c: g.c || "action", i: g.i || "🎮", r: g.r || "4.5" };
+      if (g.t && g.t.trim()) x.t = g.t.trim();
+      if (g.img && g.img.trim()) x.img = g.img.trim();
+      return x;
+    });
+    if (clean.length) o.games = clean;
+    return o;
+  }
+
+  $("saveBtn").onclick = function () { localStorage.setItem(KEY, JSON.stringify(collect())); toast("Saved! Open the home page to see changes."); };
+
+  $("setCoins").onclick = function () {
+    var c = Math.floor(Number($("coinsInput").value));
+    if (!isFinite(c) || c < 0) { toast("Enter a valid number"); return; }
+    localStorage.setItem("gz_coins", c); toast("Coins updated");
+  };
+
+  $("exportBtn").onclick = function () { $("json").value = JSON.stringify(collect(), null, 2); toast("Exported below"); };
+  $("importBtn").onclick = function () {
+    try {
+      var d = JSON.parse($("json").value);
+      if (!d || typeof d !== "object" || Array.isArray(d)) throw 0;
+      localStorage.setItem(KEY, JSON.stringify(d)); load(); toast("Imported and saved");
+    } catch (e) { toast("Invalid JSON"); }
+  };
+  $("resetAll").onclick = function () { if (confirm("Delete all saved admin settings?")) { localStorage.removeItem(KEY); load(); toast("Reset done"); } };
+
+  if (sessionStorage.getItem(AUTH) === "1") showPanel(); else showLogin();
+})();
 </script>
 </body>
 </html>

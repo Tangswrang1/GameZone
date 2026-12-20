@@ -2,33 +2,97 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Welcome to GameZone</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Welcome back - GameZone</title>
+<noscript><meta http-equiv="refresh" content="2;url=home.html"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;background:#252525;color:#f4c928;font-family:Arial,sans-serif}
-body{display:grid;place-items:center;overflow:hidden}
-.welcome{text-align:center;padding:24px;animation:show .7s ease-out both}
-.logo{font-size:clamp(38px,12vw,64px);font-weight:900;letter-spacing:3px;text-shadow:0 0 18px #dcae16}
-.line{width:210px;height:4px;background:linear-gradient(90deg,transparent,#f4c928,transparent);margin:18px auto}
-.message{color:#fff;font-size:17px;letter-spacing:2px}
-.loading{width:150px;height:4px;background:#555;border-radius:10px;margin:30px auto 0;overflow:hidden}
-.loading span{display:block;height:100%;width:0;background:#f4c928;animation:load 2s linear forwards}
-@keyframes load{to{width:100%}}
-@keyframes show{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+:root{--bg:#120f09;--gold:#f2cf52;--gold1:#f8e6a2;--gold2:#d9a93a;--gold3:#a87a1c;--muted:#a99d82;--gg:linear-gradient(180deg,var(--gold1),var(--gold2) 60%,var(--gold3))}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#050403;font-family:'Roboto Condensed',Arial,sans-serif;color:#f6f0df}
+body{display:flex;justify-content:center}
+a{color:inherit;text-decoration:none}
+
+.screen{position:relative;width:100%;max-width:430px;height:100%;min-height:100vh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 28px calc(24px + env(safe-area-inset-bottom,0px));background:radial-gradient(90% 50% at 50% 28%,#3a2c10 0,rgba(18,15,9,0) 70%),radial-gradient(120% 60% at 50% 110%,#2b2210 0,rgba(18,15,9,0) 65%),var(--bg);box-shadow:0 0 40px #000}
+
+/* soft gold rings behind the coin */
+.ring{position:absolute;left:50%;top:34%;border-radius:50%;border:1px solid rgba(242,207,82,.22);transform:translate(-50%,-50%);animation:pulse 3.2s ease-out infinite}
+.r1{width:230px;height:230px}
+.r2{width:290px;height:290px;animation-delay:.8s}
+.r3{width:400px;height:400px;animation-delay:1.6s}
+@keyframes pulse{0%{opacity:0;transform:translate(-50%,-50%) scale(.7)}35%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.15)}}
+
+/* floating sparks */
+.spark{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--gold1);box-shadow:0 0 8px 2px rgba(242,207,82,.7);opacity:0;animation:rise 4s ease-in infinite}
+.spark:nth-child(1){left:18%;top:72%;animation-delay:.2s}
+.spark:nth-child(2){left:32%;top:80%;animation-delay:1.1s}
+.spark:nth-child(3){left:50%;top:76%;animation-delay:.6s}
+.spark:nth-child(4){left:68%;top:82%;animation-delay:1.6s}
+.spark:nth-child(5){left:82%;top:70%;animation-delay:.9s}
+@keyframes rise{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(-190px)}}
+
+/* hero image */
+.hero{position:relative;height:min(36vh,310px);aspect-ratio:642/750;margin-bottom:18px;animation:pop .7s cubic-bezier(.2,1.4,.4,1) both,float 3s ease-in-out .7s infinite}
+.hero img{width:100%;height:100%;object-fit:contain;display:block;-webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 55%,transparent 100%);filter:drop-shadow(0 10px 18px #000)}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+@keyframes float{50%{transform:translateY(-8px)}}
+
+.small{font-size:14px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);animation:up .6s .25s both}
+h1{margin-top:10px;font:700 46px/1.05 Oswald,Arial;letter-spacing:1.5px;text-transform:uppercase;background:var(--gg);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 3px #000);animation:up .6s .4s both}
+.line{width:64px;height:2px;margin:16px auto 14px;background:var(--gg);border-radius:2px;box-shadow:0 0 10px rgba(242,207,82,.6);animation:grow .6s .6s both}
+.name{font:600 24px Oswald,Arial;letter-spacing:.8px;color:#fff;animation:up .6s .7s both}
+.sub{margin-top:6px;font-size:15px;color:var(--muted);animation:up .6s .85s both}
+
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes grow{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:none}}
+
+/* loader */
+.loader{position:absolute;left:36px;right:36px;bottom:calc(64px + env(safe-area-inset-bottom,0px));animation:up .6s 1s both}
+.track{height:6px;border-radius:3px;background:#241d10;border:1px solid rgba(242,207,82,.2);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:3px;background:var(--gg);box-shadow:0 0 10px rgba(242,207,82,.7);animation:fill 2s linear forwards}
+@keyframes fill{to{width:100%}}
+.hint{margin-top:10px;font-size:13px;color:var(--muted);letter-spacing:.5px}
+.skip{position:absolute;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:0;right:0;font-size:13px;color:var(--gold2);letter-spacing:.5px}
+
+@media (prefers-reduced-motion:reduce){.ring,.spark,.hero{animation:none}.spark{display:none}}
 </style>
 </head>
 <body>
-<main class="welcome">
-  <div class="logo">GAMEZONE</div>
+<main class="screen">
+  <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+  <span class="spark"></span><span class="spark"></span><span class="spark"></span><span class="spark"></span><span class="spark"></span>
+
+  <div class="hero"><img src="./images/welcome.jpg" alt="Welcome" onerror="this.style.display='none'"></div>
+
+  <div class="small">Welcome back</div>
+  <h1 id="site">GameZone</h1>
   <div class="line"></div>
-  <div class="message">WELCOME</div>
-  <div class="loading"><span></span></div>
+  <div class="name" id="player">Player</div>
+  <div class="sub">Your games are ready</div>
+
+  <div class="loader">
+    <div class="track"><i></i></div>
+    <div class="hint">Loading your arcade...</div>
+  </div>
+  <a class="skip" href="home.html">Tap to continue</a>
 </main>
+
 <script>
-  window.setTimeout(function(){
-    window.location.replace("home.html");
-  },2000);
+(function () {
+  "use strict";
+  try {
+    var admin = JSON.parse(localStorage.getItem("gz_admin_settings") || "{}") || {};
+    if (admin.siteName) {
+      document.getElementById("site").textContent = admin.siteName;
+      document.title = "Welcome back - " + admin.siteName;
+    }
+    var n = localStorage.getItem("gz_name");
+    if (n) document.getElementById("player").textContent = n;
+  } catch (e) {}
+
+  // go to the home page after 2 seconds
+  setTimeout(function () { location.replace("home.html"); }, 2000);
+})();
 </script>
 </body>
 </html>

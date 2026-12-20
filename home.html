@@ -1,160 +1,153 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>GameZone Arcade</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
---bg:#2a2a2a;
---header:#4a4a4a;
---card:#363636;
---gold:#F2CF52;
---gold1:#f6dc86;
---gold2:#e2b948;
---ink:#3b2a05;
---text:#fff;
---muted:#aaa;
+--bg:#120f09;--bg2:#1a150c;--card:#1f1a10;--line:rgba(242,207,82,.2);
+--gold:#f2cf52;--gold1:#f8e6a2;--gold2:#d9a93a;--gold3:#a87a1c;
+--ink:#2e2004;--text:#f6f0df;--muted:#a99d82;
+--gg:linear-gradient(180deg,var(--gold1),var(--gold2) 60%,var(--gold3));
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{background:#111;min-height:100%;font-family:'Roboto Condensed',Arial;color:white}
+html,body{background:#050403;min-height:100%;font-family:'Roboto Condensed',Arial,sans-serif;color:var(--text)}
 body{display:flex;justify-content:center}
 button{font-family:inherit;border:0;cursor:pointer}
-.app{width:100%;max-width:430px;min-height:100vh;background:var(--bg);padding-bottom:100px;overflow-x:hidden}
-.header{height:80px;background:var(--header);display:flex;align-items:center;justify-content:space-between;padding:0 12px}
-.logo{font:700 25px Oswald;color:var(--gold);text-transform:uppercase;text-shadow:0 2px 3px #000}
-.welcome{font-size:14px;color:var(--gold2);margin-top:5px}
-.head-actions{display:flex;align-items:center;gap:9px}
-.notify{background:#333;color:var(--gold);font-size:22px;padding:9px 12px;border-radius:12px;position:relative}
-.notify:after{content:"";position:absolute;right:9px;top:7px;width:7px;height:7px;background:#ef493e;border-radius:50%}
-.coins{padding:10px 15px;border-radius:12px;background:linear-gradient(var(--gold1),var(--gold2));color:var(--ink);font-weight:bold}
-.section{padding:0 12px}
-.banner{margin-top:14px;height:147px;border-radius:14px;position:relative;overflow:hidden;border:1px solid #a78a36}
+a{color:inherit;text-decoration:none}
+[data-href]{cursor:pointer}
+.app{width:100%;max-width:430px;min-height:100vh;background:radial-gradient(120% 40% at 50% 0,#2b2210 0,var(--bg) 60%),var(--bg);padding-bottom:104px;overflow-x:hidden;box-shadow:0 0 40px #000}
+
+/* header */
+.header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:linear-gradient(180deg,#2a2212,#17120a);border-bottom:1px solid var(--line)}
+.logo{font:700 26px Oswald;letter-spacing:1px;text-transform:uppercase;background:var(--gg);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 2px #000)}
+.welcome{font-size:13px;color:var(--muted);margin-top:-3px}
+.head-actions{display:flex;align-items:center;gap:10px}
+.notify{width:40px;height:40px;border-radius:12px;background:#241d10;border:1px solid var(--line);font-size:19px;position:relative}
+.notify:after{content:"";position:absolute;right:9px;top:8px;width:7px;height:7px;background:#ef493e;border-radius:50%;box-shadow:0 0 6px #ef493e}
+.coins{display:flex;align-items:center;gap:7px;height:40px;padding:0 13px 0 6px;border-radius:20px;background:#241d10;border:1px solid var(--gold2);box-shadow:inset 0 0 10px rgba(242,207,82,.12),0 0 10px rgba(242,207,82,.12);font:700 16px Oswald;color:var(--gold1)}
+.coin-ico{width:28px;height:28px;flex:none;filter:drop-shadow(0 1px 2px #000)}
+
+.section{padding:0 14px}
+
+/* banner */
+.banner{margin-top:16px;height:147px;border-radius:16px;position:relative;overflow:hidden;border:1px solid var(--gold2);box-shadow:0 8px 22px #000a,0 0 0 3px rgba(242,207,82,.07)}
 .slide{position:absolute;inset:0;opacity:0;transition:.6s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
 .slide.on{opacity:1}
-.slide h2{font:700 32px Oswald;color:var(--gold)}
-.slide p{padding:5px 20px;border:1px solid var(--gold);border-radius:8px;background:#0008;font:700 15px Oswald}
-.deco{position:absolute;font-size:40px}
 .s1{background:linear-gradient(130deg,#1b1204,#64480d,#171006)}
 .s2{background:linear-gradient(130deg,#0d1424,#1f2f55,#0c1220)}
 .s3{background:linear-gradient(130deg,#0c1a10,#1e4a2a,#0b140d)}
-.dots{position:absolute;bottom:6px;left:0;right:0;display:flex;justify-content:center;gap:6px}
+.slide-img{position:absolute;inset:0;width:100%;height:100%;max-width:100%;object-fit:cover;display:block}
+.dots{position:absolute;z-index:2;bottom:7px;left:0;right:0;display:flex;justify-content:center;gap:6px}
 .dots i{width:6px;height:6px;border-radius:50%;background:#ffffff66}
-.dots i.on{background:var(--gold);width:16px;border-radius:4px}
-.notice{display:flex;align-items:center;gap:10px;padding:14px 4px 10px}
-.notice svg{width:26px;height:26px;color:var(--gold);flex:none}
-.notice p{flex:1;font-size:13px}
-.btn-gold{border-radius:12px;padding:9px 16px;background:linear-gradient(var(--gold1),var(--gold2));color:var(--ink);font-weight:bold}
-.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.q{height:78px;border-radius:14px;background:linear-gradient(var(--gold1),var(--gold2));color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:15px;font-weight:bold}
-.q span{font-size:30px}
-.q.done{opacity:.65}
-.heading{display:flex;align-items:center;gap:8px;margin:20px 0 10px;font-size:18px;font-weight:bold}
-.heading:before{content:"";width:4px;height:20px;background:var(--gold);border-radius:2px}
+.dots i.on{background:var(--gold);width:18px;border-radius:4px}
+
+/* notice */
+.notice{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 10px 10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.notice svg{width:24px;height:24px;color:var(--gold);flex:none}
+.notice p{flex:1;font-size:13px;color:#d9d0b8}
+.btn-gold{border-radius:11px;padding:8px 15px;background:var(--gg);color:var(--ink);font-weight:bold;box-shadow:0 2px 0 var(--gold3),0 4px 10px #0006}
+
+/* quick */
+.quick{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+.q{height:64px;flex-direction:row !important;gap:12px !important;border-radius:16px;background:linear-gradient(180deg,#2a2212,#1b150a);border:1px solid var(--line);color:var(--gold1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:14px;font-weight:bold;box-shadow:0 4px 12px #0007}
+.q span{font-size:28px;filter:drop-shadow(0 2px 3px #000)}
+
+.heading{display:flex;align-items:center;gap:9px;margin:24px 0 12px;font:600 19px Oswald;letter-spacing:.5px}
+.heading:before{content:"";width:4px;height:20px;background:var(--gg);border-radius:2px;box-shadow:0 0 8px rgba(242,207,82,.5)}
+
+/* tabs */
 .tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
-.tab{flex:none;padding:8px 16px;border-radius:12px;background:var(--card);color:var(--muted);font-weight:bold}
-.tab.on{background:linear-gradient(var(--gold1),var(--gold2));color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
-.game{position:relative;border-radius:14px;background:var(--card);overflow:hidden;border:1px solid #f2cf5230;cursor:pointer}
-.art{height:78px;display:grid;place-items:center;font-size:44px;background:linear-gradient(var(--gold1),var(--gold2))}
-.meta{padding:7px 8px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:8px 17px;border-radius:20px;background:var(--card);color:var(--muted);border:1px solid var(--line);font-weight:bold}
+.tab.on{background:var(--gg);color:var(--ink);border-color:var(--gold2);box-shadow:0 3px 10px rgba(242,207,82,.25)}
+
+/* game cards */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:12px}
+.game{position:relative;border-radius:16px;background:linear-gradient(180deg,#261f12,#1a150c);overflow:hidden;border:1px solid var(--line);box-shadow:0 6px 14px #0009;transition:transform .15s}
+.game:active{transform:scale(.97)}
+.art{height:82px;display:grid;place-items:center;font-size:42px;background:radial-gradient(circle at 50% 30%,#3a2e15,#1e1810);border-bottom:1px solid var(--line)}
+.meta{padding:8px 9px 9px}
 .name{font-size:15px;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sub{font-size:12px;color:var(--muted);margin-top:3px;display:flex;justify-content:space-between}
 .sub b{color:var(--gold)}
-.tag{position:absolute;top:6px;left:6px;padding:2px 7px;border-radius:8px;background:#e5483a;font-size:11px;font-weight:bold;z-index:2}
-.board{background:var(--card);border-radius:14px;overflow:hidden}
-.row{display:flex;align-items:center;gap:12px;padding:11px 14px;font-size:14px}
-.row+.row{border-top:1px solid #ffffff10}
-.rank{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#444}
-.row:nth-child(1) .rank{background:var(--gold);color:var(--ink)}
-.row:nth-child(2) .rank{background:#cfd4da;color:#333}
-.row:nth-child(3) .rank{background:#cd8b4a;color:#2b1700}
+.tag{position:absolute;top:6px;left:6px;padding:2px 8px;border-radius:8px;background:linear-gradient(#f0604f,#c93426);font-size:11px;font-weight:bold;z-index:2;box-shadow:0 2px 6px #0008}
+.game-logo{width:100%;height:100%;object-fit:contain;padding:8px;display:block;filter:drop-shadow(0 3px 6px #000a)}
+.ice-art{padding:0 !important;overflow:hidden}
+.ice-art .game-logo{object-fit:cover;object-position:center 20%;padding:0;filter:none}
+
+/* leaderboard */
+.board{background:var(--card);border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 6px 14px #0009}
+.row{display:flex;align-items:center;gap:12px;padding:12px 14px;font-size:14px}
+.row+.row{border-top:1px solid rgba(242,207,82,.1)}
+.rank{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#3a3222;font-weight:bold}
+.row:nth-child(1) .rank{background:var(--gg);color:var(--ink)}
+.row:nth-child(2) .rank{background:linear-gradient(#e9edf1,#9ea5ae);color:#222}
+.row:nth-child(3) .rank{background:linear-gradient(#e0a569,#a5672a);color:#2b1700}
 .who{flex:1}
 .pts{color:var(--gold);font-weight:bold}
-.row.me{background:#f2cf521a}
-.fab{position:fixed;bottom:105px;right:max(12px,calc(50% - 203px));width:58px;height:58px;border-radius:50%;border:4px solid #fff3c4;background:conic-gradient(#e34b4b 0 25%,#f2cf52 0 50%,#3fae5b 0 75%,#4b7be3 0);z-index:5;animation:spin 6s linear infinite}
-.fab:after{content:"";position:absolute;inset:40%;border-radius:50%;background:#fff3c4}
-@keyframes spin{to{transform:rotate(360deg)}}
-.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;height:76px;background:#1f1f1f;border-radius:22px 22px 0 0;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;padding:0 6px 10px;z-index:10;box-shadow:0 -4px 14px #0008}
-.nav button{background:none;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--muted)}
-.nav svg{width:27px;height:27px}
+.row.me{background:rgba(242,207,82,.09)}
+
+/* nav */
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;height:76px;background:linear-gradient(180deg,#241d10,#120e07);border-top:1px solid var(--gold2);border-radius:22px 22px 0 0;display:grid;grid-template-columns:1fr 1fr 1.3fr 1fr 1fr;align-items:end;padding:0 4px 8px;z-index:10;box-shadow:0 -6px 18px #000c}
+.nav button{background:none;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:#a09578}
+.nav svg{width:28px;height:28px}
 .nav button.on{color:var(--gold)}
-.nav .center{position:relative;height:100%;color:var(--gold)}
-.orb{position:absolute;left:50%;top:-34px;transform:translateX(-50%);width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff1b0,#f2b92e 55%,#b9781a);border:4px solid #ffe28a;box-shadow:0 0 18px #f2cf52a6;display:grid;place-items:center;font:700 20px Oswald;color:#7a2d00}
-.nav .center span{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:12px;font-weight:bold}
-.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:#111;color:white;border:1px solid var(--gold);padding:10px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:50;white-space:nowrap}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:40}
-.modal.show{display:flex}
-.box{width:min(340px,88vw);background:#333;border:1px solid var(--gold);border-radius:18px;padding:22px 18px;text-align:center}
-.box h3{font:700 22px Oswald;color:var(--gold)}
-.spinhead{display:flex;align-items:center;gap:15px;margin-bottom:18px}
-.spinback{background:#444;color:var(--gold);padding:7px 14px;border-radius:9px;font-size:23px}
-.wheel{width:200px;height:200px;margin:10px auto 14px;border-radius:50%;border:5px solid #fff3c4;background:conic-gradient(#e34b4b 0 12.5%,#f2cf52 0 25%,#3fae5b 0 37.5%,#4b7be3 0 50%,#e34b4b 0 62.5%,#f2cf52 0 75%,#3fae5b 0 87.5%,#4b7be3 0);transition:transform 3.2s cubic-bezier(.12,.7,.15,1)}
-.box p{font-size:14px;color:var(--muted);margin:10px 0 14px;min-height:20px}
-.btn-wide{width:100%;padding:12px;margin-top:8px}
+.nav .center{position:relative;height:100%}
+.orb{position:absolute;left:50%;top:-38px;transform:translateX(-50%);width:76px;height:76px;border-radius:50%;background:conic-gradient(#f3b82a 0 45deg,#e59a14 45deg 90deg,#f7c84d 90deg 135deg,#e59a14 135deg 180deg,#f3b82a 180deg 225deg,#e59a14 225deg 270deg,#f7c84d 270deg 315deg,#e59a14 315deg 360deg);border:3px solid #f9d36a;box-shadow:0 0 16px #ffbe3299}
+.orb:before{content:"";position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle,#ffd96a,#f2a81c)}
+.orb:after{content:"";position:absolute;left:50%;top:-9px;transform:translateX(-50%);width:12px;height:8px;background:#f9d36a;clip-path:polygon(0 0,100% 0,50% 100%)}
+.orb i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:24px;height:24px;border-radius:50%;background:#ee6a3c;border:2px solid #ffffff40;display:grid;place-items:center;font:700 9px Oswald,Arial;font-style:normal;color:#ffe9a0;z-index:2}
+.nav .center span{position:absolute;bottom:0;left:6px;right:6px;text-align:center;font-size:14px;font-weight:bold;color:var(--gold);border-top:1px solid #6b5a30;padding-top:3px}
+
 </style>
 </head>
 
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset=".55" stop-color="#e5b13a"/><stop offset="1" stop-color="#a87a1c"/></linearGradient>
+<symbol id="coin" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="url(#cg)" stroke="#7a5510" stroke-width="1.2"/><circle cx="16" cy="16" r="11.2" fill="none" stroke="#fff3c4" stroke-opacity=".8" stroke-width="1.4"/><path d="M16 8.5l2.2 4.6 5 .6-3.7 3.4 1 5-4.5-2.5-4.5 2.5 1-5-3.7-3.4 5-.6z" fill="#8a5d10"/></symbol>
+</defs></svg>
+
 <div class="app">
 
 <header class="header">
-  <div>
+  <div data-href="home.html">
     <div class="logo">GameZone</div>
     <div class="welcome">Welcome back, Player</div>
   </div>
   <div class="head-actions">
-    <button class="notify" id="notificationBtn">🔔</button>
-    <div class="coins">🪙 <b id="coinCount">250</b></div>
+    <button class="notify" data-href="notification.html" aria-label="Notifications">🔔</button>
+    <div class="coins" data-href="wallet.html"><svg class="coin-ico"><use href="#coin"/></svg><span id="coinCount">0</span></div>
   </div>
 </header>
 
 <main class="section">
 
-<div class="banner">
-  <div class="slide s1 on">
-    <span class="deco" style="left:14px;top:12px">🏆</span>
-    <span class="deco" style="right:14px;bottom:20px">🎮</span>
-    <h2>Weekend Cup</h2><p>Play, climb and win coins</p>
-  </div>
-  <div class="slide s2">
-    <span class="deco" style="left:14px;bottom:20px">🧩</span>
-    <span class="deco" style="right:14px;top:12px">⚡</span>
-    <h2>New Puzzles</h2><p>Fresh levels every day</p>
-  </div>
-  <div class="slide s3">
-    <span class="deco" style="left:14px;top:12px">🏎️</span>
-    <span class="deco" style="right:14px;bottom:20px">🏁</span>
-    <h2>Turbo Racing</h2><p>Beat your best lap</p>
-  </div>
+<div class="banner" data-href="promotion.html">
+  <div class="slide s1 on"><img class="slide-img" src="./images/banner1.jpg" alt="Banner 1" onerror="this.style.display='none'"></div>
+  <div class="slide s2"><img class="slide-img" src="./images/banner2.jpg" alt="Banner 2" onerror="this.style.display='none'"></div>
+  <div class="slide s3"><img class="slide-img" src="./images/banner3.jpg" alt="Banner 3" onerror="this.style.display='none'"></div>
   <div class="dots"><i class="on"></i><i></i><i></i></div>
 </div>
 
 <div class="notice">
-<svg viewBox="0 0 28 28" fill="currentColor">
-<path d="M3 10h5l7-5v18l-7-5H3z"/>
-<path d="M18 9a6 6 0 0 1 0 10M21 6a10 10 0 0 1 0 16" fill="none" stroke="currentColor" stroke-width="2"/>
-</svg>
+<svg viewBox="0 0 28 28" fill="currentColor"><path d="M3 10h5l7-5v18l-7-5H3z"/><path d="M18 9a6 6 0 0 1 0 10M21 6a10 10 0 0 1 0 16" fill="none" stroke="currentColor" stroke-width="2"/></svg>
 <p>Free-to-play arcade. Coins are virtual and have no cash value.</p>
-<button class="btn-gold" id="detailBtn">Detail</button>
+<button class="btn-gold" data-href="notice.html">Detail</button>
 </div>
 
 <div class="quick">
-<button class="q" id="dailyBtn"><span>🎁</span>Daily Gift</button>
-<button class="q" id="spinBtn"><span>🎡</span>Lucky Spin</button>
-<button class="q" id="friendBtn"><span>👥</span>Friends</button>
+<button class="q" data-href="friends.html"><span>👥</span>Invite Friends</button>
 </div>
 
 <div class="heading">Games</div>
 
 <div class="tabs" id="tabs">
 <button class="tab on" data-c="all">All</button>
-<button class="tab" data-c="puzzle">Puzzle</button>
+<button class="tab" data-c="Evolution">Evolution</button>
 <button class="tab" data-c="racing">Racing</button>
 <button class="tab" data-c="action">Action</button>
 <button class="tab" data-c="trivia">Trivia</button>
@@ -163,8 +156,8 @@ button{font-family:inherit;border:0;cursor:pointer}
 
 <div class="grid" id="grid"></div>
 
-<div class="heading">Leaderboard</div>
-<div class="board">
+<div class="heading" data-href="leaderboard.html">Leaderboard</div>
+<div class="board" data-href="leaderboard.html">
 <div class="row"><div class="rank">1</div><div class="who">Aarav K.</div><div class="pts">12,480</div></div>
 <div class="row"><div class="rank">2</div><div class="who">Meera S.</div><div class="pts">11,920</div></div>
 <div class="row"><div class="rank">3</div><div class="who">Dev P.</div><div class="pts">10,775</div></div>
@@ -173,109 +166,79 @@ button{font-family:inherit;border:0;cursor:pointer}
 
 </main>
 
-<button class="fab" id="fab" aria-label="Lucky Spin"></button>
-
 <nav class="nav">
-<button class="on" data-n="Home">
-<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 15 16 5l12 10v12H4z"/><path d="M12 27v-8h8v8"/></svg>
-Home
-</button>
-
-<button data-n="Activity">
-<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="6" width="22" height="20" rx="5"/><path d="M5 17h8l2 3h2l2-3h8"/></svg>
-Activity
-</button>
-
-<button class="center" data-n="Play">
-<div class="orb">GO</div><span>Quick Play</span>
-</button>
-
-<button data-n="Rewards">
-<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="12" width="22" height="14" rx="2"/><path d="M16 12v14M4 12h24v-4H4zM16 8c-3-5-8-3-6 0M16 8c3-5 8-3 6 0"/></svg>
-Rewards
-</button>
-
-<button data-n="Account">
-<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="13" r="4"/><path d="M8 25c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg>
-Account
-</button>
+  <button class="on" data-href="home.html">
+    <svg viewBox="0 0 50 50" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M25 5L5 20v22c0 2 1 3 3 3h34c2 0 3-1 3-3V20z"/><path d="M16 45V30a9 9 0 0 1 18 0v15" fill="none" stroke-width="3.5"/></svg>
+    Home
+  </button>
+  <button data-href="activity.html">
+    <svg viewBox="0 0 50 50" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="3"><rect x="4" y="5" width="42" height="40" rx="9"/><path d="M14 23q11 12 22 0" fill="none" stroke-width="4" stroke-linecap="round"/></svg>
+    Activity
+  </button>
+  <button class="center" data-href="bonus.html">
+    <div class="orb"><i>GO</i></div>
+    <span>Get Bonus</span>
+  </button>
+  <button data-href="promotion.html">
+    <svg viewBox="0 0 50 50" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M18 6h14l-3 8c10 4 15 12 15 21 0 7-6 11-19 11S6 42 6 35c0-9 5-17 15-21z"/><text x="25" y="39" text-anchor="middle" font-family="Arial" font-weight="700" font-size="22" fill="currentColor" stroke="none">$</text></svg>
+    Promotion
+  </button>
+  <button data-href="account.html">
+    <svg viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"><path d="M25 3C13 3 3 13 3 25s10 22 22 22 22-10 22-22S37 3 25 3z"/><path d="M12 27q13 12 26 0" stroke-width="4"/></svg>
+    Account
+  </button>
 </nav>
-
-<div class="toast" id="toast"></div>
-
-<div class="modal" id="modal">
-<div class="box">
-<div class="spinhead">
-<button class="spinback" id="spinBack">←</button>
-<h3>Lucky Spin</h3>
-</div>
-<div class="wheel" id="wheel"></div>
-<p id="spinMsg">Spin once for free coins!</p>
-<button class="btn-gold btn-wide" id="doSpin">SPIN</button>
-<button class="tab btn-wide" id="closeModal">Close</button>
-</div>
-</div>
 
 </div>
 
 <script>
-
 (function () {
   "use strict";
-
   const $ = id => document.getElementById(id);
 
-  // ADMIN PANEL SETTINGS
   function loadAdmin() {
-    try {
-      return JSON.parse(
-        localStorage.getItem("gz_admin_settings") || "{}"
-      );
-    } catch (e) {
-      return {};
-    }
+    try { return JSON.parse(localStorage.getItem("gz_admin_settings") || "{}"); }
+    catch (e) { return {}; }
   }
-
   const adminData = loadAdmin();
 
-  // WEBSITE NAME
   if (adminData.siteName) {
     const logo = document.querySelector(".logo");
     if (logo) logo.textContent = adminData.siteName;
     document.title = adminData.siteName + " Arcade";
   }
-
-  // WELCOME MESSAGE
   if (adminData.welcome) {
-    const welcome = document.querySelector(".welcome");
-    if (welcome) welcome.textContent = adminData.welcome;
+    const w = document.querySelector(".welcome");
+    if (w) w.textContent = adminData.welcome;
   }
-
-  // NOTICE
   if (adminData.notice) {
-    const notice = document.querySelector(".notice p");
-    if (notice) notice.textContent = adminData.notice;
+    const n = document.querySelector(".notice p");
+    if (n) n.textContent = adminData.notice;
   }
 
-  // BANNERS
-  if (Array.isArray(adminData.banners)) {
-    document.querySelectorAll(".slide").forEach((slide, i) => {
-      const banner = adminData.banners[i];
-      if (!banner) return;
-
-      const heading = slide.querySelector("h2");
-      const paragraph = slide.querySelector("p");
-
-      if (heading) heading.textContent = banner[0] || "";
-      if (paragraph) paragraph.textContent = banner[1] || "";
+  // banner images set from the admin panel
+  if (Array.isArray(adminData.bannerImgs)) {
+    document.querySelectorAll(".slide-img").forEach((im, i) => {
+      if (adminData.bannerImgs[i]) { im.style.display = ""; im.src = adminData.bannerImgs[i]; }
     });
   }
 
-  // GAMES
+  // ---------- GAMES ----------
+  // Logo rule: Ice Fishing uses its own file. Every other game looks for
+  //   ./images/games/<game-name>.png   (e.g. word-quest.png, gem-match.png)
+  // and falls back to the emoji if that file is missing.
+  // Game page rule: ./<game-name>.html   (e.g. word-quest.html)
+  const slug = n => String(n || "game").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+
+  function logoSrc(g) {
+    if (g.n === "Ice Fishing") return "./images/ice-fishing-logo.jpg";
+    return g.img || "./images/games/" + slug(g.n) + ".png";
+  }
+
   const defaultGames = [
-    {n:"Block Blast",c:"puzzle",i:"🧱",r:"4.8",t:"HOT"},
-    {n:"Word Quest",c:"puzzle",i:"🔤",r:"4.6"},
-    {n:"Gem Match",c:"puzzle",i:"💎",r:"4.7"},
+    {n:"Ice Fishing",c:"Evolution",i:"🎣",r:"4.8"},
+    {n:"Word Quest",c:"Evolution",i:"🔤",r:"4.6"},
+    {n:"Gem Match",c:"Evolution",i:"💎",r:"4.7"},
     {n:"Turbo Rush",c:"racing",i:"🏎️",r:"4.5",t:"NEW"},
     {n:"Moto Dash",c:"racing",i:"🏍️",r:"4.4"},
     {n:"Kart Wars",c:"racing",i:"🏁",r:"4.3"},
@@ -289,299 +252,109 @@ Account
     {n:"Chess Mini",c:"board",i:"♟️",r:"4.4"},
     {n:"Carrom Pro",c:"board",i:"⚪",r:"4.3"}
   ];
+  const games = Array.isArray(adminData.games) ? adminData.games : defaultGames;
 
-  let games = Array.isArray(adminData.games)
-    ? adminData.games
-    : defaultGames;
-
-  // COINS
+  // ---------- COINS ----------
   let coins = Number(localStorage.getItem("gz_coins"));
+  if (!Number.isFinite(coins) || coins < 0) coins = 250;
 
-  if (!Number.isFinite(coins) || coins < 0) {
-    coins = 250;
-  }
-
-  function setCoins(value) {
-    coins = Math.max(0, Number(value) || 0);
-
+  function setCoins(v) {
+    coins = Math.max(0, Number(v) || 0);
     localStorage.setItem("gz_coins", coins);
-
     ["coinCount", "myPts"].forEach(id => {
       const el = $(id);
       if (el) el.textContent = coins.toLocaleString();
     });
   }
-
   setCoins(coins);
 
-  // TOAST MESSAGE
-  function toast(message) {
-    const el = $("toast");
-    if (!el) return;
-
-    el.textContent = message;
-    el.classList.add("show");
-
-    clearTimeout(toast.timer);
-
-    toast.timer = setTimeout(() => {
-      el.classList.remove("show");
-    }, 2200);
-  }
-
-  // GAME RENDER
+  // ---------- RENDER ----------
   let currentCategory = "all";
 
   function renderGames() {
     const grid = $("grid");
     if (!grid) return;
-
     grid.innerHTML = "";
 
-    games
-      .filter(game =>
-        currentCategory === "all" ||
-        game.c === currentCategory
-      )
-      .forEach(game => {
-        const card = document.createElement("div");
-        card.className = "game";
+    games.filter(g => currentCategory === "all" || g.c === currentCategory).forEach(g => {
+      const card = document.createElement("div");
+      card.className = "game";
+      card.dataset.href = slug(g.n) + ".html";
 
-        if (game.t) {
-          const tag = document.createElement("div");
-          tag.className = "tag";
-          tag.textContent = game.t;
-          card.appendChild(tag);
-        }
+      if (g.t) {
+        const tag = document.createElement("div");
+        tag.className = "tag";
+        tag.textContent = g.t;
+        card.appendChild(tag);
+      }
 
-        const art = document.createElement("div");
-        art.className = "art";
-        art.textContent = game.i || "🎮";
+      const art = document.createElement("div");
+      art.className = "art";
+      if (g.n === "Ice Fishing") art.classList.add("ice-art");
 
-        const meta = document.createElement("div");
-        meta.className = "meta";
+      const emoji = (g.i && g.i.length <= 4) ? g.i : "🎮";
+      const img = document.createElement("img");
+      img.className = "game-logo";
+      img.alt = g.n || "Game";
+      img.src = logoSrc(g);
+      img.onerror = () => { art.textContent = emoji; };
+      art.appendChild(img);
 
-        const name = document.createElement("div");
-        name.className = "name";
-        name.textContent = game.n || "Game";
+      const meta = document.createElement("div");
+      meta.className = "meta";
+      const name = document.createElement("div");
+      name.className = "name";
+      name.textContent = g.n || "Game";
+      const sub = document.createElement("div");
+      sub.className = "sub";
+      const cat = document.createElement("span");
+      cat.textContent = g.c || "game";
+      const rate = document.createElement("b");
+      rate.textContent = "★ " + (g.r || "4.5");
+      sub.append(cat, rate);
+      meta.append(name, sub);
 
-        const sub = document.createElement("div");
-        sub.className = "sub";
-
-        const category = document.createElement("span");
-        category.textContent = game.c || "game";
-
-        const rating = document.createElement("b");
-        rating.textContent = "★ " + (game.r || "4.5");
-
-        sub.append(category, rating);
-        meta.append(name, sub);
-        card.append(art, meta);
-
-        card.onclick = () => {
-          toast("Launching " + game.n + " demo");
-        };
-
-        grid.appendChild(card);
-      });
+      card.append(art, meta);
+      grid.appendChild(card);
+    });
   }
-
   renderGames();
 
-  // CATEGORY BUTTONS
   const tabs = $("tabs");
-
   if (tabs) {
-    tabs.addEventListener("click", event => {
-      const button = event.target.closest(".tab");
-      if (!button) return;
-
-      document.querySelectorAll("#tabs .tab")
-        .forEach(tab => tab.classList.remove("on"));
-
-      button.classList.add("on");
-      currentCategory = button.dataset.c || "all";
-
+    tabs.addEventListener("click", e => {
+      const b = e.target.closest(".tab");
+      if (!b) return;
+      document.querySelectorAll("#tabs .tab").forEach(t => t.classList.remove("on"));
+      b.classList.add("on");
+      currentCategory = b.dataset.c || "all";
       renderGames();
     });
   }
 
-  // BANNER SLIDER
+  // ---------- BANNER ----------
   const slides = document.querySelectorAll(".slide");
   const dots = document.querySelectorAll(".dots i");
-  let slideIndex = 0;
-
+  let si = 0;
   if (slides.length > 1) {
     setInterval(() => {
-      slides[slideIndex].classList.remove("on");
-
-      if (dots[slideIndex]) {
-        dots[slideIndex].classList.remove("on");
-      }
-
-      slideIndex = (slideIndex + 1) % slides.length;
-
-      slides[slideIndex].classList.add("on");
-
-      if (dots[slideIndex]) {
-        dots[slideIndex].classList.add("on");
-      }
+      slides[si].classList.remove("on");
+      if (dots[si]) dots[si].classList.remove("on");
+      si = (si + 1) % slides.length;
+      slides[si].classList.add("on");
+      if (dots[si]) dots[si].classList.add("on");
     }, 3200);
   }
 
-  // DAILY GIFT
-  const today = new Date().toDateString();
-
-  let claimed = localStorage.getItem("gz_daily") === today;
-
-  const dailyButton = $("dailyBtn");
-
-  if (dailyButton) {
-    if (claimed) dailyButton.classList.add("done");
-
-    dailyButton.onclick = () => {
-      if (claimed) {
-        toast("Already claimed today!");
-        return;
-      }
-
-      let gift = Number(adminData.gift);
-
-      if (!Number.isFinite(gift) || gift < 0) {
-        gift = 50;
-      }
-
-      claimed = true;
-      localStorage.setItem("gz_daily", today);
-
-      dailyButton.classList.add("done");
-
-      setCoins(coins + gift);
-      toast("+" + gift + " coins claimed!");
-    };
-  }
-
-  // FRIEND BUTTON
-  if ($("friendBtn")) {
-    $("friendBtn").onclick = () => {
-      toast("Invite friends feature coming soon");
-    };
-  }
-
-  // NOTICE DETAILS
-  if ($("detailBtn")) {
-    $("detailBtn").onclick = () => {
-      location.href = "notice.html";
-    };
-  }
-
-  // NAVIGATION
-  const pages = {
-    Home: "home.html",
-    Activity: "activity.html",
-    Play: "play.html",
-    Rewards: "rewards.html",
-    Account: "account.html"
-  };
-
-  const nav = document.querySelector(".nav");
-
-  if (nav) {
-    nav.addEventListener("click", event => {
-      const button = event.target.closest("button");
-      if (!button) return;
-
-      const page = pages[button.dataset.n];
-
-      if (page) location.href = page;
-    });
-  }
-
-  // NOTIFICATIONS
-  if ($("notificationBtn")) {
-    $("notificationBtn").onclick = () => {
-      location.href = "notification.html";
-    };
-  }
-
-  // LUCKY SPIN
-  let prizes = Array.isArray(adminData.prizes)
-    ? adminData.prizes
-        .map(Number)
-        .filter(n => Number.isFinite(n) && n >= 0)
-    : [10,20,30,50,10,20,30,100];
-
-  if (!prizes.length) {
-    prizes = [10,20,30,50,10,20,30,100];
-  }
-
-  let spinning = false;
-  let rotation = 0;
-  let spinOpen = false;
-
-  function openSpin() {
-    if (spinning || spinOpen || !$("modal")) return;
-
-    spinOpen = true;
-    $("modal").classList.add("show");
-  }
-
-  function closeSpin() {
-    spinOpen = false;
-
-    if ($("modal")) {
-      $("modal").classList.remove("show");
-    }
-  }
-
-  if ($("spinBtn")) $("spinBtn").onclick = openSpin;
-  if ($("fab")) $("fab").onclick = openSpin;
-  if ($("spinBack")) $("spinBack").onclick = closeSpin;
-  if ($("closeModal")) $("closeModal").onclick = closeSpin;
-
-  if ($("doSpin")) {
-    $("doSpin").onclick = () => {
-      if (spinning) return;
-
-      spinning = true;
-      $("doSpin").disabled = true;
-
-      if ($("spinMsg")) {
-        $("spinMsg").textContent = "Spinning...";
-      }
-
-      const index = Math.floor(Math.random() * prizes.length);
-      const prize = prizes[index];
-
-      rotation += 1800 + 360 -
-        (index * 360 / prizes.length);
-
-      if ($("wheel")) {
-        $("wheel").style.transform =
-          "rotate(" + rotation + "deg)";
-      }
-
-      setTimeout(() => {
-        setCoins(coins + prize);
-
-        if ($("spinMsg")) {
-          $("spinMsg").textContent =
-            "Congratulations! You won " + prize + " coins!";
-        }
-
-        spinning = false;
-        $("doSpin").disabled = false;
-      }, 3300);
-    };
-  }
-
-  // RELOAD WHEN ADMIN SETTINGS CHANGE IN ANOTHER TAB
-  window.addEventListener("storage", event => {
-    if (event.key === "gz_admin_settings") {
-      location.reload();
-    }
+  // ---------- LINKS ----------
+  document.addEventListener("click", e => {
+    const el = e.target.closest("[data-href]");
+    if (el) location.href = el.dataset.href;
   });
 
+  window.addEventListener("storage", e => {
+    if (e.key === "gz_admin_settings") location.reload();
+  });
 })();
 </script>
 </body>
