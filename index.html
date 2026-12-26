@@ -1,244 +1,175 @@
-
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-IN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080706">
-<title>GameZone Premium</title>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tasrang Rikshaw</title>
+<meta name="claude:search" content="An auto rickshaw business dashboard for recording trips and expenses, seeing daily and monthly income and profit, and exporting PDF and CSV reports. Blue glass design.">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{
- background:#080706;
- color:white;
- font-family:Poppins,sans-serif;
- overflow-x:hidden;
-}
-body:before{
- content:"";
- position:fixed;
- inset:0;
- background:radial-gradient(circle at 50% 35%,#8a5b182b,transparent 50%);
- pointer-events:none;
-}
-header{
- height:72px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- padding:0 20px;
- border-bottom:1px solid #b88b3040;
- background:#0c0a08;
-}
-.logo{
- font-family:Orbitron,sans-serif;
- font-weight:900;
- font-size:18px;
- color:#ffd45b;
-}
-.logo span{color:white}
-.status{
- font-size:9px;
- color:#f8d67e;
- border:1px solid #b88b30;
- border-radius:20px;
- padding:7px 10px;
-}
-.hero{
- min-height:570px;
- display:flex;
- align-items:center;
- justify-content:center;
- flex-direction:column;
- text-align:center;
- padding:45px 20px;
-}
-.crown{
- font-size:65px;
- filter:drop-shadow(0 0 18px #ffc400);
- animation:float 2.5s infinite ease-in-out;
-}
-@keyframes float{
- 50%{transform:translateY(-12px)}
-}
-.tag{
- color:#eac46b;
- font-size:10px;
- letter-spacing:4px;
- margin:23px 0;
-}
-h1{
- font-family:Orbitron,sans-serif;
- font-size:clamp(30px,8vw,49px);
- line-height:1.4;
- font-weight:900;
- background:linear-gradient(120deg,#fff4b9,#ffc42d,#fff,#b47709);
- background-clip:text;
- -webkit-background-clip:text;
- color:transparent;
-}
-.subtitle{
- max-width:360px;
- color:#aaa;
- font-size:12px;
- line-height:1.9;
- margin:20px auto 30px;
-}
-.main-btn{
- display:inline-block;
- padding:16px 50px;
- border-radius:12px;
- background:linear-gradient(120deg,#fff0a3,#ffcc36,#b77a08);
- color:#171006;
- text-decoration:none;
- font-size:14px;
- font-weight:900;
- letter-spacing:1px;
- box-shadow:0 0 25px #d99c3150;
-}
-.main-btn:active{transform:scale(.95)}
-.login-text{
- margin-top:20px;
- color:#888;
- font-size:11px;
-}
-.login-text a{color:#ffd15b;text-decoration:none}
-.features{
- max-width:600px;
- padding:20px 18px 60px;
- margin:auto;
-}
-.section-title{
- text-align:center;
- font-family:Orbitron,sans-serif;
- font-size:17px;
- color:#ffda75;
- margin-bottom:25px;
-}
-.grid{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:14px;
-}
-.card{
- padding:23px 12px;
- text-align:center;
- border:1px solid #b58b3940;
- border-radius:15px;
- background:linear-gradient(145deg,#21190d,#0e0c09);
-}
-.icon{font-size:32px;margin-bottom:12px}
-.card h3{
- font-size:12px;
- color:#f5cf72;
- margin-bottom:8px;
-}
-.card p{
- font-size:10px;
- color:#999;
- line-height:1.7;
-}
-.lightning{
- position:fixed;
- top:0;
- right:12%;
- width:2px;
- height:300px;
- background:linear-gradient(transparent,#ffd700,#fff,transparent);
- box-shadow:0 0 20px #ffd700;
- opacity:0;
- pointer-events:none;
- animation:flash 4s infinite;
-}
-@keyframes flash{
- 0%,85%,100%{opacity:0}
- 88%{opacity:.8}
- 90%{opacity:.1}
- 93%{opacity:.7}
-}
-footer{
- border-top:1px solid #b58b3933;
- padding:25px;
- text-align:center;
- font-size:10px;
- color:#777;
-}
-footer strong{color:#e8bd59}
+:root{color-scheme:dark;--ink:#eef5ff;--mut:#a9c0e8;--blue:#2f8cff;--cyan:#6fe3ff;--line:#ffffff2b;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 10% 5%,#1d5fd0aa,transparent 45%),radial-gradient(circle at 95% 60%,#0aa6c466,transparent 40%),#06112e;background-attachment:fixed;min-height:100vh}
+main,header,nav{max-width:1000px;margin:auto;padding:12px}
+h1{margin:0;font-size:1.35rem;letter-spacing:.04em}h2{font-size:1.05rem;margin:4px 0 10px}
+header p{margin:0;color:var(--mut)}
+nav{display:flex;gap:8px;overflow-x:auto;position:sticky;top:env(safe-area-inset-top,0);z-index:2;background:#06112ecc;backdrop-filter:blur(12px)}
+.g{background:linear-gradient(145deg,#ffffff24,#ffffff08);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(18px);box-shadow:inset 0 1px #ffffff40,0 12px 30px #0005;padding:14px;margin-bottom:12px;min-width:0}
+button{font:inherit;color:#fff;border:1px solid #9cd0ff66;border-radius:12px;padding:10px 15px;background:linear-gradient(#3f9bff,#1558d6);box-shadow:0 0 16px #2f8cff77;cursor:pointer;white-space:nowrap;transition:.2s}
+button:hover{transform:translateY(-2px);box-shadow:0 0 24px var(--blue)}
+button.q{background:#ffffff14;box-shadow:none}button.r{background:#a92c4b;box-shadow:none}
+nav button[aria-current=true]{background:linear-gradient(#59d6ff,#1765e0)}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-bottom:12px}
+.k .g{margin:0}.k span{color:var(--mut);font-size:.85rem;display:block}.k b{font-size:1.45rem;overflow-wrap:anywhere}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+label{color:var(--mut);font-size:.85rem;display:block}
+input,select{width:100%;font:inherit;color:var(--ink);background:#04102899;border:1px solid var(--line);border-radius:11px;padding:10px;margin-top:3px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-top:10px}.row label{flex:1;min-width:130px}
+.total{font-size:2rem;color:var(--cyan)}
+.x{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.88rem}td,th{text-align:left;padding:9px 7px;border-bottom:1px solid var(--line);white-space:nowrap}
+svg{display:block;min-width:100%}svg text{fill:var(--mut);font-size:10px}
+section{display:none;animation:in .35s}section.on{display:block}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+dialog{color:var(--ink);background:#0b1d4a;border:1px solid var(--line);border-radius:18px;max-width:320px}dialog::backdrop{background:#000a}
+#msg{position:fixed;left:50%;transform:translateX(-50%);bottom:0;margin-bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#155bd6;padding:10px 16px;border-radius:12px;display:none;z-index:5}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-
 <body>
+<header><h1>🛺 Tasrang Rikshaw</h1><p id="veh"></p></header>
+<nav id="nav"></nav>
+<main>
+<section id="dashboard"><div class="k" id="dk"></div><div class="g"><h2>Last 7 days income</h2><div class="x" id="c0"></div></div><button data-go="trip">➕ Add new trip</button></section>
 
-<div class="lightning"></div>
+<section id="trip"><form class="g" id="tf"><h2 id="tt">Add new trip</h2><div class="f">
+<label>Trip date <b class="dd"></b><input type="date" name="date" required></label>
+<label>Customer name (optional)<input name="name"></label>
+<label>Starting location<input name="from" required></label>
+<label>Destination<input name="to" required></label>
+<label>Distance (KM)<input type="number" name="km" min="0.1" step="any" required></label>
+<label>Rate per KM (₹)<input type="number" name="rate" min="0" step="any" required></label>
+<label>Waiting charges (₹)<input type="number" name="wait" min="0" step="any"></label>
+<label>Extra charges (₹)<input type="number" name="extra" min="0" step="any"></label></div>
+<p>Total fare<br><b class="total" id="fare">₹0</b></p><div class="row"><button>Save trip</button><button type="button" class="q" id="tc">Clear</button></div></form></section>
 
-<header>
- <div class="logo">⚡ GAME<span>ZONE</span></div>
- <div class="status">● PREMIUM</div>
-</header>
+<section id="daily"><div class="g"><label>Select date <b class="dd"></b><input type="date" id="day"></label></div><div class="k" id="yk"></div><div class="g x" id="yt"></div></section>
 
-<section class="hero">
+<section id="monthly"><div class="g row"><label>Month<select id="mm"></select></label><label>Year<select id="yy"></select></label><label>Compare with<select id="cm"></select></label></div><div class="k" id="mk"></div><div class="g x" id="mc"></div></section>
 
- <div class="crown">👑</div>
+<section id="expense"><form class="g" id="ef"><h2 id="et">Add expense</h2><div class="f">
+<label>Date <b class="dd"></b><input type="date" name="date" required></label>
+<label>Type<select name="type"><option>CNG Gas</option><option>Vehicle Maintenance</option><option>Repair Cost</option><option>Food</option><option>Other</option></select></label>
+<label>Amount (₹)<input type="number" name="amt" min="0.01" step="any" required></label>
+<label>Note<input name="note"></label></div><div class="row"><button>Save expense</button><button type="button" class="q" id="ec">Clear</button></div></form>
+<div class="k" id="ek"></div><div class="g x" id="el"></div></section>
 
- <div class="tag">WELCOME TO THE NEXT LEVEL</div>
+<section id="history"><div class="g row"><label>Search date or location<input id="q" placeholder="DD/MM/YYYY or place"></label><label>Filter<select id="fm"><option value="">All records</option><option value="d">Daily</option><option value="m">Monthly</option></select></label><label>Date in that day or month <b class="dd"></b><input type="date" id="fd"></label></div><div class="g x" id="ht"></div></section>
 
- <h1>PLAY SMART.<br>EARN REWARDS.</h1>
+<section id="reports"><div class="g"><p>Charts follow the month and year chosen here.</p><div class="row"><label>Month<select id="rm"></select></label><label>Year<select id="ry"></select></label><button id="pdf">📄 Download monthly PDF</button><button id="csv">⬇️ Export trips CSV</button></div></div>
+<div class="g"><h2>Daily income</h2><div class="x" id="c1"></div></div><div class="g"><h2>Monthly income</h2><div class="x" id="c2"></div></div><div class="g"><h2>Distance travelled (KM per day)</h2><div class="x" id="c3"></div></div><div class="g"><h2>Income (blue) and expense (pink)</h2><div class="x" id="c4"></div></div></section>
 
- <p class="subtitle">
- Welcome to GameZone Premium.
- Explore exciting games, rewards and a smooth account experience.
- </p>
-
- <a href="login.html" class="main-btn">
- ⚡ GET STARTED
- </a>
-
- <div class="login-text">
- Already have an account?
- <a href="login.html">Login Now</a>
- </div>
-
-</section>
-
-<section class="features">
-
- <h2 class="section-title">✦ PREMIUM FEATURES ✦</h2>
-
- <div class="grid">
-
-  <div class="card">
-   <div class="icon">💰</div>
-   <h3>REWARDS</h3>
-   <p>Track your available rewards in one place.</p>
-  </div>
-
-  <div class="card">
-   <div class="icon">⚡</div>
-   <h3>FAST WITHDRAWAL</h3>
-   <p>Easy withdrawal request process.</p>
-  </div>
-
-  <div class="card">
-   <div class="icon">🔐</div>
-   <h3>SECURE ACCOUNT</h3>
-   <p>Personal account and login experience.</p>
-  </div>
-
-  <div class="card">
-   <div class="icon">👑</div>
-   <h3>VIP EXPERIENCE</h3>
-   <p>Enjoy a premium gaming interface.</p>
-  </div>
-
- </div>
-</section>
-
-<footer>
- <strong>⚡ GAMEZONE PREMIUM</strong>
- <p style="margin-top:8px">© 2026 GameZone. All Rights Reserved.</p>
-</footer>
-
+<section id="settings"><form class="g" id="sf"><h2>Settings</h2><div class="f"><label>Default rate per KM (₹)<input type="number" name="rate" min="0" step="any" required></label><label>Currency<input value="Indian Rupees (₹)" disabled></label><label>Vehicle name<input name="vehicle"></label><label>Registration number<input name="reg"></label></div><div class="row"><button>Save settings</button><button type="button" class="r" id="reset">Reset all data</button></div></form></section>
+</main>
+<dialog id="dlg"><p id="dt"></p><form method="dialog" class="row"><button class="r" value="y">Yes, delete</button><button class="q" value="n">Cancel</button></form></dialog>
+<div id="msg" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),KEY='rajaAutoManager';
+const blank=()=>({trips:[],exps:[],set:{rate:15,vehicle:'',reg:''}});
+let db=blank(),readOK=true,eid=null,xid=null;
+try{const s=localStorage.getItem(KEY);if(s)db={...db,...JSON.parse(s)}}catch(e){readOK=false}
+const toast=t=>{const m=$('#msg');m.textContent=t;m.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>m.style.display='none',3500)};
+const save=()=>{try{if(!readOK)throw 0;localStorage.setItem(KEY,JSON.stringify(db));return true}catch(e){toast('Not saved: browser storage is unavailable');return false}};
+const num=v=>(+v||0).toLocaleString('en-IN',{maximumFractionDigits:2}),rs=v=>(v<0?'-':'')+'₹'+num(Math.abs(v));
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const dmy=s=>s?s.split('-').reverse().join('/'):'';
+const today=()=>iso(new Date());
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const fare=t=>Math.round((t.km*t.rate+ +t.wait+ +t.extra)*100)/100;
+const sum=(a,f)=>a.reduce((n,x)=>n+f(x),0);
+function stats(p){const t=db.trips.filter(x=>x.date.startsWith(p)),e=db.exps.filter(x=>x.date.startsWith(p)),inc=sum(t,fare),exp=sum(e,x=>+x.amt),days=new Set(t.map(x=>x.date)).size;return{t,e,inc,exp,days,n:t.length,km:sum(t,x=>+x.km),net:inc-exp}}
+const cards=a=>a.map(([i,l,v])=>`<div class="g"><span>${i} ${l}</span><b>${v}</b></div>`).join('');
+const table=(h,r)=>r.length?`<table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(x=>`<tr>${x.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`:'<p>No records yet.</p>';
+const acts=(k,id)=>`<button class="q" data-edit="${k}" data-id="${id}">Edit</button> <button class="r" data-del="${k}" data-id="${id}">Delete</button>`;
+const sorted=a=>[...a].sort((a,b)=>b.date.localeCompare(a.date));
+const trips=a=>table(['Date','Customer','Route','KM × rate','Waiting','Extra','Total',''],sorted(a).map(t=>[dmy(t.date),esc(t.name)||'–',esc(t.from)+' → '+esc(t.to),`${num(t.km)} × ${rs(t.rate)} = ${rs(t.km*t.rate)}`,rs(t.wait),rs(t.extra),`<b>${rs(fare(t))}</b>`,`<button data-inv="${t.id}">🧾 Invoice</button> `+acts('t',t.id)]));
+function bars(el,labels,series){const max=Math.max(0,...series.flat());if(!max){$(el).innerHTML='<p>Add records to see this chart.</p>';return}
+const w=Math.max(320,labels.length*(series.length*14+22));
+$(el).innerHTML=`<svg viewBox="0 0 ${w} 180" style="max-width:${w*1.6}px" height="180" role="img">`+labels.map((l,i)=>{const g=w/labels.length,x=i*g+(g-series.length*14)/2;return series.map((s,j)=>`<rect x="${x+j*14}" y="${155-s[i]/max*135}" width="12" height="${s[i]/max*135}" rx="4" fill="${j?'#ff7aa8':'#4fb4ff'}"><title>Tasrang Rikshaw</title></rect>`).join('')+`<text x="${i*g+g/2}" y="170" text-anchor="middle">${l}</text>`}).join('')+`<text x="2" y="12">Max ${num(max)}</text></svg>`}
+const MON='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+const period=()=>$('#yy').value+'-'+$('#mm').value;
+const mname=p=>MON[+p.slice(5)-1]+' '+p.slice(0,4);
+function options(){const now=today(),ys=[...new Set([now,...db.trips.map(t=>t.date),...db.exps.map(t=>t.date)].map(d=>d.slice(0,4)))].sort();
+for(const[m,y]of[['#mm','#yy'],['#rm','#ry']]){const a=$(m).value||now.slice(5,7),b=$(y).value||now.slice(0,4);$(m).innerHTML=MON.map((n,i)=>`<option value="${String(i+1).padStart(2,'0')}">${n}</option>`).join('');$(y).innerHTML=ys.map(v=>`<option>${v}</option>`).join('');$(m).value=a;$(y).value=ys.includes(b)?b:now.slice(0,4)}
+const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-1);const old=$('#cm').value||iso(d).slice(0,7);
+$('#cm').innerHTML=ys.concat(String(+ys[0]-1)).sort().flatMap(y=>MON.map((n,i)=>`<option value="${y}-${String(i+1).padStart(2,'0')}">${n} ${y}</option>`)).join('');$('#cm').value=old}
+function render(){options();const now=today(),all=stats(''),td=stats(now),m=stats(now.slice(0,7));
+$('#veh').textContent=[db.set.vehicle,db.set.reg].filter(Boolean).join(', ')||'Add your vehicle in Settings';
+$('#dk').innerHTML=cards([['💰',"Today's income",rs(td.inc)],['📅',"This month's income",rs(m.inc)],['🛣️','Total distance',num(all.km)+' km'],['🛺','Total trips',all.n],['📈','Average daily income',rs(all.days?all.inc/all.days:0)],['🗓️','Total working days',all.days],['⛽',"This month's expense",rs(m.exp)],['🏆',"This month's net profit",rs(m.net)]]);
+const last=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return iso(d)});
+bars('#c0',last.map(d=>dmy(d).slice(0,5)),[last.map(d=>stats(d).inc)]);
+const day=$('#day').value||now,y=stats(day);
+$('#yk').innerHTML=cards([['🛺','Trips',y.n],['🛣️','Distance',num(y.km)+' km'],['💰','Earnings',rs(y.inc)],['⛽','Expenses',rs(y.exp)],['🏆','Net profit',rs(y.net)]]);$('#yt').innerHTML=trips(y.t);
+const p=period(),s=stats(p),c=stats($('#cm').value),diff=s.inc-c.inc;
+$('#mk').innerHTML=cards([['💰','Earnings',rs(s.inc)],['🛣️','Distance',num(s.km)+' km'],['🛺','Trips',s.n],['🗓️','Working days',s.days],['⛽','Expenses',rs(s.exp)],['🏆','Net profit',rs(s.net)]]);
+$('#mc').innerHTML=`<h2>${diff<0?'Down':'Up'} ${rs(Math.abs(diff))}${c.inc?' ('+num(Math.abs(diff/c.inc*100))+'%)':''}</h2>`+table(['Month','Income','Expense','Net profit'],[[p,s],[$('#cm').value,c]].map(([k,v])=>[mname(k),rs(v.inc),rs(v.exp),rs(v.net)]));
+$('#ek').innerHTML=cards([['💰','Total income',rs(all.inc)],['⛽','Total expenses',rs(all.exp)],['🏆','Net profit',rs(all.net)]]);
+$('#el').innerHTML=table(['Date','Type','Amount','Note',''],sorted(db.exps).map(e=>[dmy(e.date),esc(e.type),rs(e.amt),esc(e.note),acts('e',e.id)]));
+history_();
+const rp=$('#ry').value+'-'+$('#rm').value,days=[...Array(new Date(+$('#ry').value,+$('#rm').value,0).getDate())].map((_,i)=>stats(rp+'-'+String(i+1).padStart(2,'0'))),dl=days.map((_,i)=>i+1),ms=MON.map((_,i)=>stats($('#ry').value+'-'+String(i+1).padStart(2,'0')));
+bars('#c1',dl,[days.map(d=>d.inc)]);bars('#c2',MON,[ms.map(d=>d.inc)]);bars('#c3',dl,[days.map(d=>d.km)]);bars('#c4',MON,[ms.map(d=>d.inc),ms.map(d=>d.exp)]);
+document.querySelectorAll('input[type=date]').forEach(dd)}
+function history_(){const q=$('#q').value.toLowerCase(),f=$('#fm').value,d=$('#fd').value||today(),p=f=='d'?d:f=='m'?d.slice(0,7):'';
+$('#ht').innerHTML=trips(db.trips.filter(t=>t.date.startsWith(p)&&[dmy(t.date),t.from,t.to].join(' ').toLowerCase().includes(q)))}
+const dd=i=>{const b=i.parentNode.querySelector('.dd');if(b)b.textContent=dmy(i.value)};
+function live(){const f=$('#tf').elements;$('#fare').textContent=rs(fare({km:+f.km.value,rate:+f.rate.value,wait:+f.wait.value,extra:+f.extra.value}))}
+function clearT(){eid=null;const f=$('#tf');f.reset();f.elements.date.value=today();f.elements.rate.value=db.set.rate;$('#tt').textContent='Add new trip';live();dd(f.elements.date)}
+function clearE(){xid=null;const f=$('#ef');f.reset();f.elements.date.value=today();$('#et').textContent='Add expense';dd(f.elements.date)}
+function submit(list,id,form){const o=Object.fromEntries(new FormData(form));o.id=id||Date.now().toString(36)+Math.random().toString(36).slice(2,6);const i=db[list].findIndex(x=>x.id===id),before=[...db[list]];i<0?db[list].push(o):db[list][i]=o;if(save())return true;db[list]=before}
+$('#tf').onsubmit=e=>{e.preventDefault();if(submit('trips',eid,e.target)){clearT();render();toast('Trip saved')}};
+$('#ef').onsubmit=e=>{e.preventDefault();if(submit('exps',xid,e.target)){clearE();render();toast('Expense saved')}};
+$('#sf').onsubmit=e=>{e.preventDefault();db.set=Object.fromEntries(new FormData(e.target));if(save()){clearT();render();toast('Settings saved')}};
+const fillSet=()=>{for(const k in db.set)$('#sf').elements[k].value=db.set[k]};
+const ask=(text,yes)=>{const d=$('#dlg');$('#dt').textContent=text;d.returnValue='';d.onclose=()=>d.returnValue=='y'&&yes();d.showModal()};
+$('#reset').onclick=()=>ask('Delete every trip, expense and setting? This cannot be undone.',()=>{db=blank();readOK=true;if(save()){clearT();clearE();fillSet();render();toast('All data reset')}});
+$('#tc').onclick=clearT;$('#ec').onclick=clearE;
+const TABS={dashboard:'📊 Dashboard',trip:'➕ Add trip',daily:'☀️ Daily',monthly:'📅 Monthly',expense:'⛽ Expenses',history:'🕘 History',reports:'📈 Reports',settings:'⚙️ Settings'};
+$('#nav').innerHTML=Object.entries(TABS).map(([k,v])=>`<button class="q" data-go="${k}">${v}</button>`).join('');
+function show(){const k=TABS[location.hash.slice(1)]?location.hash.slice(1):'dashboard';document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==k));document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.go==k));scrollTo(0,0)}
+addEventListener('hashchange',show);
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const{go,edit,del,id,inv}=b.dataset;
+if(inv)invoice(inv);
+if(go)location.hash=go;
+if(del)ask('Delete this record?',()=>{const k=del=='t'?'trips':'exps',before=db[k];db[k]=before.filter(x=>x.id!==id);if(!save())db[k]=before;else{if(id===eid)clearT();if(id===xid)clearE()}render()});
+if(edit){const t=edit=='t',f=$(t?'#tf':'#ef'),o=db[t?'trips':'exps'].find(x=>x.id===id);t?eid=id:xid=id;for(const el of f.elements)if(el.name)el.value=o[el.name]??'';$(t?'#tt':'#et').textContent=t?'Edit trip':'Edit expense';location.hash=t?'trip':'expense';scrollTo(0,0);live();dd(f.elements.date)}});
+$('#tf').oninput=live;
+document.addEventListener('input',e=>{if(e.target.type=='date')dd(e.target);if(e.target.id=='q')history_()});
+['day','mm','yy','cm','fm','fd','rm','ry'].forEach(i=>$('#'+i).onchange=render);
+async function download(filename,blob){try{if(window.claude?.use){const d=await claude.use('downloads');if(!d)return toast('Downloads are unavailable in this view');await d.save({filename,data:blob})}else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}}catch(e){toast('File was not saved')}}
+$('#csv').onclick=()=>{if(!db.trips.length)return toast('No trips to export yet');
+const q=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};
+const r=[['Date','Customer','From','To','KM','Rate','Waiting','Extra','Total fare'],...sorted(db.trips).map(t=>[dmy(t.date),t.name,t.from,t.to,t.km,t.rate,t.wait||0,t.extra||0,fare(t)])];
+download('tasrang-rikshaw-trips.csv',new Blob(['\ufeff'+r.map(x=>x.map(q).join(',')).join('\r\n')],{type:'text/csv'}))};
+$('#pdf').onclick=()=>{const p=$('#ry').value+'-'+$('#rm').value,s=stats(p);
+const lines=['Vehicle: '+$('#veh').textContent,'Total income: '+rs(s.inc),'Total expenses: '+rs(s.exp),'Net profit: '+rs(s.net),`Trips: ${s.n}   Distance: ${num(s.km)} km   Working days: ${s.days}`,'','TRIPS',...sorted(s.t).map(t=>`${dmy(t.date)}  ${t.from} → ${t.to}  ${num(t.km)} km × ${rs(t.rate)} + wait ${rs(t.wait)} + extra ${rs(t.extra)} = ${rs(fare(t))}`),'','EXPENSES',...sorted(s.e).map(e=>`${dmy(e.date)}  ${e.type}  ${rs(e.amt)}  ${e.note}`)];
+const pages=[];for(let i=0;i<lines.length;i+=40){const c=document.createElement('canvas');c.width=1190;c.height=1684;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1190,1684);x.fillStyle='#0b2a6b';x.font='bold 38px sans-serif';x.fillText('Tasrang Rikshaw, '+mname(p),70,100);x.font='23px sans-serif';lines.slice(i,i+40).forEach((l,j)=>x.fillText(l,70,175+j*36,1050));pages.push(atob(c.toDataURL('image/jpeg',.9).split(',')[1]))}
+savePdf(pages,`tasrang-report-${p}.pdf`)};
+function invoice(id){const t=db.trips.find(x=>x.id===id);if(!t)return;
+const no='TR-'+t.date.replace(/-/g,'')+'-'+t.id.slice(-4).toUpperCase(),c=document.createElement('canvas');c.width=1190;c.height=1684;const x=c.getContext('2d');
+const text=(s,a,b,font='28px',color='#14213d',align='left',max=1050)=>{x.font=font+' sans-serif';x.fillStyle=color;x.textAlign=align;x.fillText(s,a,b,max)};
+x.fillStyle='#fff';x.fillRect(0,0,1190,1684);x.fillStyle='#0b2a6b';x.fillRect(0,0,1190,220);
+text('Tasrang Rikshaw',70,100,'bold 52px','#fff');text([db.set.vehicle,db.set.reg].filter(Boolean).join(', '),70,160,'28px','#cfe0ff');
+text('TRIP INVOICE',70,300,'bold 40px');text('Invoice no: '+no,70,360);text('Date: '+dmy(t.date),1120,360,'28px','#14213d','right');
+text('Customer: '+(t.name||'Customer'),70,420);text('From: '+t.from,70,480);text('To: '+t.to,70,530);
+const row=(l,v,y,f='28px')=>{text(l,70,y,f,'#14213d','left',750);text(v,1120,y,f,'#14213d','right');x.fillStyle='#d5dded';x.fillRect(70,y+22,1050,2)};
+row(`Distance fare (${num(t.km)} km × ${rs(t.rate)})`,rs(Math.round(t.km*t.rate*100)/100),640);row('Waiting charges',rs(t.wait),720);row('Extra charges',rs(t.extra),800);row('Total fare',rs(fare(t)),900,'bold 40px');
+text('Thank you for riding with us!',595,1040,'30px','#0b2a6b','center');
+savePdf([atob(c.toDataURL('image/jpeg',.92).split(',')[1])],`invoice-${no}.pdf`)}
+function savePdf(pages,name){const o=['<</Type/Catalog/Pages 2 0 R>>',''],kids=[];
+pages.forEach(j=>{const n=o.length+1,cmd='q 595 0 0 842 0 0 cm /I Do Q';kids.push(n+' 0 R');o.push(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</I ${n+2} 0 R>>>>/Contents ${n+1} 0 R>>`,`<</Length ${cmd.length}>>\nstream\n${cmd}\nendstream`,`<</Type/XObject/Subtype/Image/Width 1190/Height 1684/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${j.length}>>\nstream\n${j}\nendstream`)});
+o[1]=`<</Type/Pages/Kids[${kids.join(' ')}]/Count ${kids.length}>>`;
+let out='%PDF-1.4\n';const at=o.map((b,i)=>{const pos=out.length;out+=`${i+1} 0 obj\n${b}\nendobj\n`;return pos});
+const x=out.length;out+=`xref\n0 ${o.length+1}\n0000000000 65535 f \n`+at.map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size ${o.length+1}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`;
+download(name,new Blob([Uint8Array.from(out,c=>c.charCodeAt(0))],{type:'application/pdf'}))};
+$('#day').value=$('#fd').value=today();fillSet();clearT();clearE();show();render();
+if(!readOK)toast('Saved data could not be read, so changes will not be saved');
+</script>
 </body>
 </html>
